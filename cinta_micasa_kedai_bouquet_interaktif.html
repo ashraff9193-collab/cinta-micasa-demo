@@ -1,0 +1,2363 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinta Micasa — Butik Bunga Segar &amp; Bouquet Readymade</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Firebase SDK (Compat v10 untuk sokongan satu fail HTML) -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF6F0',
+                        creamDark: '#F5EFE6',
+                        borderSoft: '#E8DFD3',
+                        sage: {
+                            light: '#E3ECE4',
+                            soft: '#C8D8CA',
+                            DEFAULT: '#5F7E68',
+                            dark: '#2C4332'
+                        },
+                        rose: {
+                            pastel: '#F8ECEF',
+                            blush: '#ECD4DA',
+                            dusty: '#B56D78',
+                            deep: '#C9828D'
+                        },
+                        charcoal: '#2C332E'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            font-size: 16px;
+        }
+        body {
+            background-color: #FAF6F0;
+            color: #2C332E;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .glass-nav {
+            background: rgba(250, 246, 240, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF6F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C8D8CA;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #5F7E68;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-rose-blush selection:text-charcoal">
+
+    <!-- ==================== 1. HEADER & NAVIGASI RINGKAS ==================== -->
+    <header class="sticky top-0 z-40 glass-nav border-b border-borderSoft">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-3">
+                <!-- Logo Jenama -->
+                <a href="#utama" class="flex items-center gap-2.5 shrink-0 group">
+                    <div class="w-10 h-10 rounded-full bg-sage-light border border-borderSoft flex items-center justify-center group-hover:scale-105 transition-transform">
+                        <i data-lucide="flower-2" class="w-5 h-5 text-rose-deep"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl sm:text-2xl font-bold text-sage-dark leading-none block">Cinta Micasa</span>
+                        <span class="text-[11px] uppercase tracking-[0.18em] text-rose-deep font-bold mt-0.5 block">Puchong, Selangor</span>
+                    </div>
+                </a>
+
+                <!-- Pautan Navigasi Desktop -->
+                <nav class="hidden md:flex items-center gap-7 text-base font-semibold text-charcoal/85">
+                    <a href="#utama" class="hover:text-rose-deep transition-colors">Galeri IG</a>
+                    <a href="#koleksi" class="hover:text-rose-deep transition-colors">Katalog Readymade</a>
+                    <a href="#momen" class="hover:text-rose-deep transition-colors">Momen Pelanggan</a>
+                </nav>
+
+                <!-- Butang Ikon Sosial (IG & TikTok), Urus Kedai (Admin) & Ikon Troli -->
+                <div class="flex items-center gap-1.5 sm:gap-2.5">
+                    <!-- Butang Ikon Instagram -->
+                    <a href="https://www.instagram.com/cinta_micasa/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Cinta Micasa" title="Ikuti Instagram @cinta_micasa"
+                       class="w-10 h-10 rounded-full bg-white hover:bg-rose-pastel text-sage-dark hover:text-rose-deep border border-borderSoft flex items-center justify-center shadow-xs transition-all active:scale-95">
+                        <i data-lucide="instagram" class="w-4 h-4"></i>
+                    </a>
+
+                    <!-- Butang Ikon TikTok -->
+                    <a href="https://www.tiktok.com/@cintamicasa00" target="_blank" rel="noopener noreferrer" aria-label="TikTok Cinta Micasa" title="Ikuti TikTok @cintamicasa00"
+                       class="w-10 h-10 rounded-full bg-white hover:bg-rose-pastel text-sage-dark hover:text-rose-deep border border-borderSoft flex items-center justify-center shadow-xs transition-all active:scale-95">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298-.002.595.042.88.13V9.4a6.33 6.33 0 0 0-1-.08A6.34 6.34 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                        </svg>
+                    </a>
+
+                    <button type="button" onclick="openAdminModal()" class="flex items-center gap-1.5 bg-white hover:bg-sage-light text-sage-dark border border-borderSoft px-3 sm:px-4 py-2.5 rounded-full text-sm font-bold shadow-xs transition-all active:scale-95">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-sage"></i>
+                        <span class="hidden sm:inline">Urus Kedai</span>
+                    </button>
+
+                    <button type="button" onclick="openCartDrawer()" class="relative flex items-center gap-2 bg-sage-dark hover:bg-sage text-white px-3.5 sm:px-4 py-2.5 rounded-full text-sm font-semibold shadow-sm transition-all active:scale-95">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Troli</span>
+                        <span id="cartBadge" class="bg-rose-deep text-white text-xs font-bold min-w-[22px] h-5 px-1.5 rounded-full flex items-center justify-center ring-2 ring-white">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO BANNER: GALERI INSTAGRAM 4:5 SWIPE CAROUSEL ==================== -->
+    <section id="utama" class="relative overflow-hidden py-8 sm:py-12 bg-gradient-to-b from-cream via-creamDark/60 to-cream">
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-sage-light/70 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-rose-pastel/80 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative space-y-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div class="space-y-2.5 text-center md:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-borderSoft text-xs sm:text-sm font-bold text-rose-deep tracking-[0.06em] uppercase shadow-xs">
+                        <i data-lucide="instagram" class="w-4 h-4"></i>
+                        <span>Galeri Terkini <span id="heroIgHandleBadge">@cinta_micasa</span></span>
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-sage-dark leading-tight">
+                        Cinta Micasa <span class="italic text-rose-deep font-semibold">• Galeri Terkini</span>
+                    </h1>
+                    <p class="text-sm sm:text-base text-charcoal/80 max-w-2xl mx-auto md:mx-0">
+                        Inspirasi gubahan segar harian terus dari Instagram kami. Pilih mana-mana jambangan di katalog bawah untuk terus pesan dalam 6 langkah mudah.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center md:justify-end gap-2.5 shrink-0">
+                    <a id="heroIgFollowLink" href="https://www.instagram.com/cinta_micasa/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-full bg-white hover:bg-rose-pastel text-sage-dark hover:text-rose-deep border border-borderSoft font-semibold text-sm shadow-xs transition-all flex items-center gap-2">
+                        <i data-lucide="instagram" class="w-4 h-4"></i>
+                        <span>Ikuti Kami</span>
+                    </a>
+                    <a href="#koleksi" class="px-5 py-2.5 rounded-full bg-rose-deep hover:bg-rose-dusty text-white font-semibold text-sm shadow-md shadow-rose-deep/20 transition-all flex items-center gap-2 active:scale-95">
+                        <i data-lucide="flower-2" class="w-4 h-4"></i>
+                        <span>Lihat Katalog</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Satu Sahaja Container Galeri Instagram Swipe Carousel 4:5 -->
+            <div id="heroIgGalleryContainer" class="w-full max-w-5xl mx-auto"></div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. KATALOG BOUQUET READYMADE ==================== -->
+    <section id="koleksi" class="py-16 lg:py-20 bg-creamDark/50 border-t border-borderSoft">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+                <div>
+                    <span class="text-sm font-bold uppercase tracking-[0.16em] text-rose-deep">Sedia Untuk Ditempah</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-sage-dark mt-1.5">Katalog Bouquet Readymade</h2>
+                    <p class="text-base text-charcoal/80 mt-2 max-w-2xl">
+                        Klik mana-mana jambangan bunga di bawah untuk terus membuka laci tempahan 6 langkah tanpa perlu pening.
+                    </p>
+                </div>
+
+                <!-- Carian Produk -->
+                <div class="relative w-full sm:w-80">
+                    <i data-lucide="search" class="w-4 h-4 text-sage absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="Cari nama bouquet..." class="w-full pl-11 pr-4 py-3 rounded-full bg-white border border-borderSoft text-sm text-charcoal placeholder:text-charcoal/50 focus:outline-none focus:ring-2 focus:ring-rose-blush">
+                </div>
+            </div>
+
+            <!-- Penapis Kategori -->
+            <div id="categoryFilterBar" class="flex flex-wrap gap-2 mb-8"></div>
+
+            <!-- Grid Produk -->
+            <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. MOMEN BERSAMA CINTA MICASA (UGC / SOCIAL PROOF) ==================== -->
+    <section id="momen" class="py-16 lg:py-20 bg-cream border-t border-borderSoft">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
+                <div class="space-y-2 text-center md:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-pastel border border-rose-blush text-xs sm:text-sm font-bold text-rose-deep tracking-[0.05em]">
+                        <i data-lucide="heart" class="w-4 h-4 fill-current"></i>
+                        <span>#CintaMicasa</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-sage-dark">Momen Bersama Cinta Micasa</h2>
+                    <p class="text-sm sm:text-base text-charcoal/80 max-w-2xl">
+                        Tag kami di <a href="https://www.instagram.com/cinta_micasa/" target="_blank" rel="noopener noreferrer" class="font-bold text-rose-deep hover:underline">@cinta_micasa</a> atau guna <span class="font-bold text-sage-dark">#CintaMicasa</span> untuk peluang dipaparkan di sini!
+                    </p>
+                </div>
+
+                <div class="flex justify-center md:justify-end shrink-0">
+                    <a id="ugcShareWhatsappBtn" href="https://wa.me/601133161130" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition-all flex items-center gap-2 active:scale-95">
+                        <i data-lucide="camera" class="w-4 h-4"></i>
+                        <span>Kongsi Gambar Anda</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Grid / Carousel Momen Pelanggan -->
+            <div id="ugcGalleryGrid" class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5"></div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-sage-dark text-cream/85 py-12 border-t border-sage-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="text-center sm:text-left">
+                <span class="font-serif text-2xl font-bold text-white block">Cinta Micasa</span>
+                <p class="text-sm text-cream/75 mt-1">Puchong, Selangor • Butik Bunga Readymade &amp; Hadiah Istimewa</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm">
+                <span class="text-cream/70">Pembayaran Selamat via toyyibPay FPX &amp; DuitNow QR</span>
+                <button type="button" onclick="openAdminModal()" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold transition-colors flex items-center gap-1.5">
+                    <i data-lucide="lock" class="w-3.5 h-3.5"></i> Urus Kedai
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 5. LACI TEMPAHAN 6 LANGKAH ==================== -->
+    <div id="cartOverlay" onclick="closeCartDrawer()" class="fixed inset-0 bg-charcoal/45 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+    <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-lg bg-cream shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Header Laci -->
+        <div class="px-5 py-4 bg-white border-b border-borderSoft flex items-center justify-between shrink-0">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-rose-pastel text-rose-deep flex items-center justify-center">
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="font-serif text-xl font-bold text-sage-dark leading-tight">Tempahan Bouquet</h3>
+                    <p class="text-xs sm:text-sm text-charcoal/70">Aliran mudah 6 langkah dari atas ke bawah</p>
+                </div>
+            </div>
+            <button type="button" onclick="closeCartDrawer()" class="p-2 rounded-full hover:bg-creamDark text-charcoal/70 transition-colors" aria-label="Tutup troli">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Isi Laci Boleh Tatal -->
+        <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-5">
+
+            <!-- LANGKAH 1: RINGKASAN BUNGA YANG DIPILIH -->
+            <div class="bg-white rounded-3xl p-4 sm:p-5 border border-borderSoft shadow-xs space-y-3.5">
+                <div class="flex items-center justify-between border-b border-borderSoft/70 pb-3">
+                    <h4 class="font-serif text-lg font-bold text-sage-dark flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-full bg-sage-dark text-white text-xs font-sans font-bold flex items-center justify-center shrink-0">1</span>
+                        Ringkasan Bunga
+                    </h4>
+                    <button type="button" onclick="closeCartDrawer(); document.getElementById('koleksi').scrollIntoView({behavior:'smooth'});" class="text-xs sm:text-sm font-bold text-rose-deep hover:underline shrink-0">
+                        + Tambah Lagi
+                    </button>
+                </div>
+                <div id="cartItemsContainer" class="space-y-3"></div>
+            </div>
+
+            <!-- Langkah 2–6 (dipaparkan apabila troli tidak kosong) -->
+            <div id="checkoutFlowSteps" class="hidden space-y-5">
+
+                <!-- LANGKAH 2: PILIHAN KERTAS PEMBALUT -->
+                <div class="bg-white rounded-3xl p-4 sm:p-5 border border-borderSoft shadow-xs space-y-3.5">
+                    <div class="border-b border-borderSoft/70 pb-3">
+                        <h4 class="font-serif text-lg font-bold text-sage-dark flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-full bg-sage-dark text-white text-xs font-sans font-bold flex items-center justify-center shrink-0">2</span>
+                            Pilihan Kertas Pembalut
+                        </h4>
+                        <p class="text-xs sm:text-sm text-charcoal/70 mt-1 pl-9">Pilih kertas pembalut berserta cadangan gaya kami.</p>
+                    </div>
+                    <div id="wrapperOptionsContainer" class="space-y-2.5"></div>
+                </div>
+
+                <!-- LANGKAH 3: PILIHAN WARNA RIBEN -->
+                <div class="bg-white rounded-3xl p-4 sm:p-5 border border-borderSoft shadow-xs space-y-3.5">
+                    <div class="border-b border-borderSoft/70 pb-3">
+                        <h4 class="font-serif text-lg font-bold text-sage-dark flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-full bg-sage-dark text-white text-xs font-sans font-bold flex items-center justify-center shrink-0">3</span>
+                            Pilihan Warna Riben
+                        </h4>
+                        <p class="text-xs sm:text-sm text-charcoal/70 mt-1 pl-9">Padankan warna riben mengikut citarasa anda.</p>
+                    </div>
+                    <div id="ribbonOptionsContainer" class="space-y-2.5"></div>
+                </div>
+
+                <!-- LANGKAH 4: TAMBAH KAD UCAPAN -->
+                <div class="bg-white rounded-3xl p-4 sm:p-5 border border-borderSoft shadow-xs space-y-3.5">
+                    <div class="border-b border-borderSoft/70 pb-3">
+                        <h4 class="font-serif text-lg font-bold text-sage-dark flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-full bg-sage-dark text-white text-xs font-sans font-bold flex items-center justify-center shrink-0">4</span>
+                            Tambah Kad Ucapan
+                        </h4>
+                        <p class="text-xs sm:text-sm text-charcoal/70 mt-1 pl-9">Tiada kad, Saiz Mini atau Saiz Besar.</p>
+                    </div>
+                    <div id="cardOptionsContainer" class="space-y-2.5"></div>
+                    <div id="cardMessageBox" class="hidden pt-3 border-t border-dashed border-borderSoft">
+                        <label class="block text-sm font-semibold text-charcoal/85 mb-1.5">Mesej Ucapan Pada Kad</label>
+                        <textarea id="cardMessageInput" rows="3" maxlength="200" placeholder="Contoh: Selamat Hari Lahir sayang! Semoga sentiasa bahagia..." class="w-full rounded-xl bg-cream border border-borderSoft px-3.5 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-sage/40"></textarea>
+                    </div>
+                </div>
+
+                <!-- LANGKAH 5: MAKLUMAT PEMBELI & KAEDAH PEMBAYARAN -->
+                <div class="bg-white rounded-3xl p-4 sm:p-5 border border-borderSoft shadow-xs space-y-4">
+                    <div class="border-b border-borderSoft/70 pb-3">
+                        <h4 class="font-serif text-lg font-bold text-sage-dark flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-full bg-sage-dark text-white text-xs font-sans font-bold flex items-center justify-center shrink-0">5</span>
+                            Maklumat Pembeli &amp; Bayaran
+                        </h4>
+                        <p class="text-xs sm:text-sm text-charcoal/70 mt-1 pl-9">Isi butiran anda dan pilih kaedah pembayaran.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-sm font-semibold text-charcoal/85 mb-1">Nama Pembeli *</label>
+                            <input type="text" id="buyerNameInput" placeholder="Contoh: Nurul Aina" class="w-full rounded-xl bg-cream border border-borderSoft px-3.5 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-sage/40">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-charcoal/85 mb-1">No. Telefon WhatsApp *</label>
+                            <input type="tel" id="buyerPhoneInput" placeholder="Contoh: 012-3456789" class="w-full rounded-xl bg-cream border border-borderSoft px-3.5 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-sage/40">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-sm font-semibold text-charcoal/85 mb-1">Emel (Untuk resit toyyibPay)</label>
+                            <input type="email" id="buyerEmailInput" placeholder="Contoh: aina@email.com" class="w-full rounded-xl bg-cream border border-borderSoft px-3.5 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-sage/40">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-sm font-semibold text-charcoal/85 mb-1">Alamat Penghantaran</label>
+                            <textarea id="buyerAddressInput" rows="2" placeholder="No. Rumah / Pejabat, Jalan, Poskod, Bandar..." class="w-full rounded-xl bg-cream border border-borderSoft px-3.5 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-sage/40"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-xs sm:text-sm font-bold uppercase tracking-wider text-charcoal/80">Kaedah Pembayaran</label>
+                        <div id="paymentMethodsContainer" class="space-y-2.5"></div>
+                    </div>
+
+                    <div id="duitnowQrBox" class="hidden rounded-2xl p-4 bg-creamDark/60 border border-borderSoft text-center space-y-2">
+                        <p class="text-xs font-bold uppercase tracking-wider text-sage-dark">Imbas QR DuitNow</p>
+                        <img src="https://placehold.co/240x240/FFFFFF/2C4332?text=QR+DuitNow" alt="QR DuitNow Cinta Micasa" class="w-40 h-40 mx-auto rounded-xl border border-borderSoft object-contain bg-white p-1.5">
+                        <p class="text-xs text-charcoal/70">Sila simpan resit pindahan sebelum menekan butang hantar tempahan di bawah.</p>
+                    </div>
+                </div>
+
+                <!-- LANGKAH 6: PILIHAN PENGHANTARAN (PALING BAWAH SEKALI) -->
+                <div class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-sage-soft shadow-xs space-y-4">
+                    <div class="border-b border-borderSoft/70 pb-3">
+                        <h4 class="font-serif text-lg font-bold text-sage-dark flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-full bg-sage-dark text-white text-xs font-sans font-bold flex items-center justify-center shrink-0">6</span>
+                            Pilihan Penghantaran
+                        </h4>
+                        <p class="text-xs sm:text-sm text-rose-deep font-semibold mt-1 pl-9">
+                            Langkah akhir — pilih cara ambil atau hantar bunga anda.
+                        </p>
+                    </div>
+
+                    <div id="deliveryOptionsContainer" class="space-y-2.5"></div>
+                    <div id="deliveryInfoBox" class="rounded-2xl p-3.5 text-sm leading-relaxed border"></div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-sm font-semibold text-charcoal/85 mb-1">Tarikh *</label>
+                            <input type="date" id="deliveryDateInput" class="w-full rounded-xl bg-cream border border-borderSoft px-3.5 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-sage/40">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-charcoal/85 mb-1">Slot Masa *</label>
+                            <select id="deliverySlotInput" class="w-full rounded-xl bg-cream border border-borderSoft px-3.5 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-sage/40">
+                                <option value="Pagi (9:00 PG - 1:00 PTG)">Pagi (9:00 PG - 1:00 PTG)</option>
+                                <option value="Petang (2:00 PTG - 6:00 PTG)">Petang (2:00 PTG - 6:00 PTG)</option>
+                                <option value="Malam (6:30 PTG - 9:00 MLM)">Malam (6:30 PTG - 9:00 MLM)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Kiraan Jumlah Keseluruhan Secara Langsung (Live Calculation) -->
+                    <div class="bg-creamDark/70 rounded-2xl p-4 border border-borderSoft space-y-2 text-sm">
+                        <div class="flex justify-between text-charcoal/80">
+                            <span>Subjumlah Bouquet</span>
+                            <span id="sumBouquet" class="font-semibold text-charcoal">RM 0.00</span>
+                        </div>
+                        <div class="flex justify-between text-charcoal/80">
+                            <span id="sumWrapperLabel">Kertas Pembalut</span>
+                            <span id="sumWrapperFee" class="font-semibold text-sage-dark">RM 0.00</span>
+                        </div>
+                        <div class="flex justify-between text-charcoal/80">
+                            <span id="sumRibbonLabel">Riben</span>
+                            <span id="sumRibbonFee" class="font-semibold text-sage-dark">RM 0.00</span>
+                        </div>
+                        <div class="flex justify-between text-charcoal/80">
+                            <span id="sumCardLabel">Kad Ucapan</span>
+                            <span id="sumCardFee" class="font-semibold text-sage-dark">RM 0.00</span>
+                        </div>
+                        <div class="flex justify-between text-charcoal/80">
+                            <span id="sumDeliveryLabel">Penghantaran</span>
+                            <span id="sumDeliveryFee" class="font-semibold text-sage-dark">RM 0.00</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-2.5 border-t border-dashed border-borderSoft">
+                            <span class="font-bold text-base text-charcoal">Jumlah Keseluruhan</span>
+                            <span id="sumGrandTotal" class="font-serif text-2xl font-bold text-sage-dark">RM 0.00</span>
+                        </div>
+                    </div>
+
+                    <button type="button" id="submitOrderBtn" onclick="handleCheckoutSubmit()" class="w-full py-3.5 rounded-full bg-rose-deep hover:bg-rose-dusty text-white font-semibold text-base shadow-md shadow-rose-deep/25 transition-all flex items-center justify-center gap-2 active:scale-95">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        <span id="submitOrderBtnText">Bayar dengan toyyibPay FPX</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ==================== 6. MODAL RESIT DIGITAL ==================== -->
+    <div id="receiptModal" class="fixed inset-0 bg-charcoal/60 backdrop-blur-sm z-[60] hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-[2rem] max-w-md w-full p-6 border border-borderSoft shadow-2xl space-y-4 my-auto">
+            <div class="text-center space-y-1.5">
+                <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
+                    <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-sage-dark">Resit Digital Tempahan</h3>
+                <p class="text-xs sm:text-sm text-charcoal/70">Pesanan telah disimpan ke sistem. Tekan butang hijau di bawah untuk menghantar butiran ke WhatsApp Owner Kedai.</p>
+            </div>
+
+            <div id="receiptContentBox" class="bg-cream rounded-2xl p-4 border border-borderSoft text-xs sm:text-sm space-y-1.5 text-charcoal/85"></div>
+
+            <!-- Ajakan Ringkas Tag UGC Selepas Terima Bouquet -->
+            <div class="rounded-2xl p-3 bg-rose-pastel/70 border border-rose-blush text-center text-xs sm:text-sm text-charcoal/85">
+                Suka dengan bouquet anda? Post gambar di IG/TikTok, tag <strong>@cinta_micasa</strong> &amp; <strong>#CintaMicasa</strong>!
+            </div>
+
+            <!-- Pratonton Mesej WhatsApp Seragam -->
+            <div class="space-y-1.5">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-sage-dark uppercase tracking-wider">Pratonton Mesej WhatsApp</span>
+                    <button type="button" onclick="copyWhatsappMessage()" class="text-xs font-semibold text-rose-deep hover:underline flex items-center gap-1">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin Mesej Tempahan
+                    </button>
+                </div>
+                <pre id="receiptWhatsappPreview" class="bg-creamDark/70 border border-borderSoft rounded-2xl p-3 text-[11px] sm:text-xs font-sans text-charcoal/85 whitespace-pre-wrap max-h-40 overflow-y-auto leading-relaxed"></pre>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                <a id="receiptWhatsappLink" href="#" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors shadow-sm">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i> Hantar ke WhatsApp
+                </a>
+                <button type="button" onclick="closeReceiptModal()" class="py-3 px-4 rounded-full bg-sage-dark hover:bg-sage text-white font-semibold text-xs sm:text-sm transition-colors">
+                    Tutup &amp; Kembali
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 7. MODAL PANEL ADMIN (URUS KEDAI) ==================== -->
+    <div id="adminModal" class="fixed inset-0 bg-charcoal/65 backdrop-blur-sm z-[55] hidden items-center justify-center p-2 sm:p-4 overflow-y-auto">
+        <div class="bg-cream rounded-[2rem] max-w-6xl w-full border border-borderSoft shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+            <!-- Header Panel Admin -->
+            <div class="bg-white px-5 sm:px-6 py-4 border-b border-borderSoft flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-sage-light text-sage-dark flex items-center justify-center">
+                        <i data-lucide="store" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-xl font-bold text-sage-dark leading-tight">Urus Kedai (Admin)</h3>
+                        <p id="adminSyncBadge" class="text-xs text-sage font-medium">Mod Demo Tempatan (LocalStorage)</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" id="adminLogoutBtn" onclick="handleAdminLogout()" class="hidden px-3.5 py-1.5 rounded-full bg-rose-pastel hover:bg-rose-blush text-rose-deep text-xs font-bold transition-colors items-center gap-1.5">
+                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Log Keluar
+                    </button>
+                    <button type="button" onclick="closeAdminModal()" class="p-2 rounded-full hover:bg-creamDark text-charcoal/70 transition-colors" aria-label="Tutup panel admin">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- SKRIN LOG MASUK ADMIN (SATU EMEL SAHAJA) -->
+            <div id="adminLoginScreen" class="p-6 sm:p-10 flex items-center justify-center flex-1 overflow-y-auto">
+                <form onsubmit="handleAdminLogin(event)" class="bg-white rounded-3xl p-6 sm:p-8 border border-borderSoft shadow-sm max-w-md w-full space-y-5">
+                    <div class="text-center space-y-1.5">
+                        <div class="w-14 h-14 rounded-full bg-sage-light text-sage-dark flex items-center justify-center mx-auto">
+                            <i data-lucide="lock" class="w-7 h-7"></i>
+                        </div>
+                        <h4 class="font-serif text-2xl font-bold text-sage-dark">Log Masuk Admin</h4>
+                        <p class="text-xs sm:text-sm text-charcoal/70">Akses dikunci kepada <strong>satu emel admin sahaja</strong>.</p>
+                    </div>
+
+                    <div id="adminLoginError" class="hidden rounded-xl p-3 bg-rose-pastel border border-rose-blush text-rose-deep text-xs sm:text-sm font-semibold"></div>
+
+                    <div class="space-y-3.5">
+                        <div>
+                            <label class="block text-xs sm:text-sm font-semibold text-charcoal/85 mb-1">Emel Admin *</label>
+                            <input type="email" id="adminLoginEmail" required placeholder="EMEL_ADMIN_KAU@gmail.com" class="w-full rounded-xl bg-cream border border-borderSoft px-3.5 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-sage/40">
+                        </div>
+                        <div>
+                            <label class="block text-xs sm:text-sm font-semibold text-charcoal/85 mb-1">Kata Laluan *</label>
+                            <input type="password" id="adminLoginPassword" required placeholder="••••••••" class="w-full rounded-xl bg-cream border border-borderSoft px-3.5 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-sage/40">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-3 rounded-full bg-sage-dark hover:bg-sage text-white font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 active:scale-95">
+                        <i data-lucide="log-in" class="w-4 h-4"></i>
+                        <span>Masuk ke Urus Kedai</span>
+                    </button>
+
+                    <div class="rounded-2xl p-3.5 bg-creamDark/70 border border-borderSoft text-xs text-charcoal/75 space-y-1">
+                        <p class="font-bold text-sage-dark">Info Akses Mod Demo:</p>
+                        <p>Emel: <span class="font-mono font-semibold">EMEL_ADMIN_KAU@gmail.com</span></p>
+                        <p>Kata Laluan Demo: <span class="font-mono font-semibold">cintamicasa123</span> (atau <span class="font-mono">florakasih123</span>)</p>
+                        <p class="text-[11px] text-charcoal/60 pt-1">Jika <span class="font-mono">window.FIREBASE_CONFIG</span> diisi, sistem akan automatik menggunakan Firebase Authentication &amp; Firestore.</p>
+                    </div>
+                </form>
+            </div>
+
+            <!-- KANDUNGAN PANEL ADMIN SELEPAS LOG MASUK -->
+            <div id="adminAuthenticatedArea" class="hidden flex-col flex-1 min-h-0">
+                <!-- 8 Tab Navigasi Lengkap -->
+                <div class="bg-creamDark px-4 sm:px-6 pt-3 border-b border-borderSoft flex gap-2 overflow-x-auto no-scrollbar shrink-0">
+                    <button type="button" onclick="switchAdminTab('products')" id="adminTabBtn-products" class="px-4 py-2.5 rounded-t-2xl text-xs font-bold bg-cream text-sage-dark border-t border-x border-borderSoft flex items-center gap-1.5 whitespace-nowrap">
+                        <i data-lucide="flower-2" class="w-4 h-4"></i> 1. Urus Produk
+                    </button>
+                    <button type="button" onclick="switchAdminTab('orders')" id="adminTabBtn-orders" class="px-4 py-2.5 rounded-t-2xl text-xs font-semibold text-charcoal/70 hover:text-sage-dark flex items-center gap-1.5 whitespace-nowrap">
+                        <i data-lucide="clipboard-list" class="w-4 h-4"></i> 2. Tempahan Masuk
+                        <span id="adminOrdersCount" class="bg-rose-deep text-white text-[10px] px-1.5 py-0.5 rounded-full">0</span>
+                    </button>
+                    <button type="button" onclick="switchAdminTab('crm')" id="adminTabBtn-crm" class="px-4 py-2.5 rounded-t-2xl text-xs font-semibold text-charcoal/70 hover:text-sage-dark flex items-center gap-1.5 whitespace-nowrap">
+                        <i data-lucide="users" class="w-4 h-4"></i> 3. Database Pelanggan (CRM)
+                    </button>
+                    <button type="button" onclick="switchAdminTab('commission')" id="adminTabBtn-commission" class="px-4 py-2.5 rounded-t-2xl text-xs font-semibold text-charcoal/70 hover:text-sage-dark flex items-center gap-1.5 whitespace-nowrap">
+                        <i data-lucide="percent" class="w-4 h-4"></i> 4. Komisen (<span id="adminTabCommLabel">20%</span>)
+                    </button>
+                    <button type="button" onclick="switchAdminTab('ugc')" id="adminTabBtn-ugc" class="px-4 py-2.5 rounded-t-2xl text-xs font-semibold text-charcoal/70 hover:text-sage-dark flex items-center gap-1.5 whitespace-nowrap">
+                        <i data-lucide="camera" class="w-4 h-4"></i> 5. Momen Pelanggan (UGC)
+                    </button>
+                    <button type="button" onclick="switchAdminTab('gallery')" id="adminTabBtn-gallery" class="px-4 py-2.5 rounded-t-2xl text-xs font-semibold text-charcoal/70 hover:text-sage-dark flex items-center gap-1.5 whitespace-nowrap">
+                        <i data-lucide="instagram" class="w-4 h-4"></i> 6. Galeri IG
+                    </button>
+                    <button type="button" onclick="switchAdminTab('payment')" id="adminTabBtn-payment" class="px-4 py-2.5 rounded-t-2xl text-xs font-semibold text-charcoal/70 hover:text-sage-dark flex items-center gap-1.5 whitespace-nowrap">
+                        <i data-lucide="credit-card" class="w-4 h-4"></i> 7. Tetapan Pembayaran
+                    </button>
+                    <button type="button" onclick="switchAdminTab('shipping')" id="adminTabBtn-shipping" class="px-4 py-2.5 rounded-t-2xl text-xs font-semibold text-charcoal/70 hover:text-sage-dark flex items-center gap-1.5 whitespace-nowrap">
+                        <i data-lucide="truck" class="w-4 h-4"></i> 8. Tetapan Penghantaran
+                    </button>
+                </div>
+
+                <!-- Kandungan Tab -->
+                <div class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-5">
+
+                    <!-- TAB 1: URUS PRODUK (Tambah, Ubah, Padam) -->
+                    <div id="adminPanel-products" class="space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <h4 class="font-serif text-lg font-bold text-sage-dark">Urus Katalog Readymade</h4>
+                                <p class="text-xs sm:text-sm text-charcoal/70">Tambah, ubah, atau padam produk bouquet dalam katalog.</p>
+                            </div>
+                            <button type="button" onclick="openProductForm()" class="px-4 py-2 rounded-full bg-rose-deep hover:bg-rose-dusty text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5">
+                                <i data-lucide="plus" class="w-4 h-4"></i> Tambah Bouquet
+                            </button>
+                        </div>
+
+                        <form id="productForm" onsubmit="saveProduct(event)" class="hidden bg-white rounded-2xl p-5 border border-borderSoft shadow-xs grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <input type="hidden" id="prodEditId" value="">
+                            <div class="sm:col-span-2 flex items-center justify-between border-b border-borderSoft pb-2">
+                                <span id="prodFormTitle" class="font-serif font-bold text-sage-dark">Tambah Bouquet Baharu</span>
+                                <button type="button" onclick="closeProductForm()" class="text-xs text-rose-deep font-semibold hover:underline">Batal</button>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-charcoal/80 mb-1">Nama Bouquet *</label>
+                                <input type="text" id="prodName" required class="w-full rounded-xl bg-cream border border-borderSoft px-3 py-2 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-charcoal/80 mb-1">Kategori *</label>
+                                <select id="prodCategory" class="w-full rounded-xl bg-cream border border-borderSoft px-3 py-2 text-sm">
+                                    <option value="Rose">Rose</option>
+                                    <option value="Sunflower">Sunflower</option>
+                                    <option value="Graduation">Graduation</option>
+                                    <option value="Surprise">Surprise</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-charcoal/80 mb-1">Harga (RM) *</label>
+                                <input type="number" id="prodPrice" step="0.50" min="1" required class="w-full rounded-xl bg-cream border border-borderSoft px-3 py-2 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-charcoal/80 mb-1">URL Gambar</label>
+                                <input type="url" id="prodImage" placeholder="https://..." class="w-full rounded-xl bg-cream border border-borderSoft px-3 py-2 text-sm">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-semibold text-charcoal/80 mb-1">Penerangan Ringkas *</label>
+                                <textarea id="prodDesc" rows="2" required class="w-full rounded-xl bg-cream border border-borderSoft px-3 py-2 text-sm"></textarea>
+                            </div>
+                            <div class="sm:col-span-2 flex justify-end gap-2">
+                                <button type="button" onclick="closeProductForm()" class="px-4 py-2 rounded-full bg-cream border border-borderSoft text-xs font-semibold">Batal</button>
+                                <button type="submit" class="px-5 py-2 rounded-full bg-sage-dark hover:bg-sage text-white text-xs font-semibold">Simpan Bouquet</button>
+                            </div>
+                        </form>
+
+                        <div id="adminProductsList" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+                    </div>
+
+                    <!-- TAB 2: TEMPAHAN MASUK -->
+                    <div id="adminPanel-orders" class="hidden space-y-4">
+                        <div>
+                            <h4 class="font-serif text-lg font-bold text-sage-dark">Senarai Tempahan Masuk</h4>
+                            <p class="text-xs sm:text-sm text-charcoal/70">Semua pesanan lengkap dengan pecahan komisen 20% dan baki bersih kedai 80%.</p>
+                        </div>
+                        <div id="adminOrdersList" class="space-y-3"></div>
+                    </div>
+
+                    <!-- TAB 3: DATABASE PELANGGAN (CRM) -->
+                    <div id="adminPanel-crm" class="hidden space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <h4 class="font-serif text-lg font-bold text-sage-dark">Database Pelanggan (CRM)</h4>
+                                <p class="text-xs sm:text-sm text-charcoal/70">Rekod automatik semua pelanggan yang pernah membuat tempahan.</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <input type="text" id="crmSearchInput" oninput="renderAdminCRM()" placeholder="Cari nama / telefon..." class="rounded-full bg-white border border-borderSoft px-4 py-2 text-xs sm:text-sm focus:outline-none">
+                                <button type="button" onclick="exportCRMtoCSV()" class="px-4 py-2 rounded-full bg-sage-dark hover:bg-sage text-white text-xs font-semibold flex items-center gap-1.5 shrink-0">
+                                    <i data-lucide="download" class="w-4 h-4"></i> Export CSV
+                                </button>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl border border-borderSoft overflow-hidden">
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left text-xs sm:text-sm">
+                                    <thead class="bg-creamDark/80 text-sage-dark font-bold border-b border-borderSoft">
+                                        <tr>
+                                            <th class="py-3 px-4">Nama Pelanggan</th>
+                                            <th class="py-3 px-4">No. Telefon</th>
+                                            <th class="py-3 px-4">Alamat</th>
+                                            <th class="py-3 px-4 text-center">Pesanan</th>
+                                            <th class="py-3 px-4 text-right">Jumlah Belanja</th>
+                                            <th class="py-3 px-4">Terakhir</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="crmTableBody" class="divide-y divide-borderSoft/70"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: KOMISEN (20%) AUTOMATIK -->
+                    <div id="adminPanel-commission" class="hidden space-y-5">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <h4 class="font-serif text-lg font-bold text-sage-dark">Penyata &amp; Kiraan Komisen Automatik</h4>
+                                <p class="text-xs sm:text-sm text-charcoal/70">Kiraan automatik berdasarkan jumlah penuh setiap tempahan. Hanya kelihatan di Panel Admin.</p>
+                            </div>
+                            <button type="button" onclick="exportCommissionCSV()" class="px-4 py-2.5 rounded-full bg-sage-dark hover:bg-sage text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shrink-0">
+                                <i data-lucide="download" class="w-4 h-4"></i> Export Penyata CSV
+                            </button>
+                        </div>
+
+                        <!-- 3 Kad Ringkasan Kewangan -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="bg-white rounded-2xl p-5 border border-borderSoft shadow-xs space-y-1">
+                                <p class="text-xs font-bold uppercase tracking-wider text-charcoal/65">Jumlah Jualan Kasar</p>
+                                <p id="commTotalGross" class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">RM 0.00</p>
+                                <p class="text-xs text-charcoal/60">Tempahan berstatus Dibayar / Selesai</p>
+                            </div>
+                            <div class="bg-sage-dark rounded-2xl p-5 border border-sage-dark shadow-md space-y-1 text-white">
+                                <p class="text-xs font-bold uppercase tracking-wider text-sage-light">Komisen Anda (<span id="commCardRateLabel">20%</span>)</p>
+                                <p id="commTotalYours" class="font-serif text-2xl sm:text-3xl font-bold text-white">RM 0.00</p>
+                                <p class="text-xs text-cream/80">Bahagian komisen bersih anda</p>
+                            </div>
+                            <div class="bg-rose-pastel/70 rounded-2xl p-5 border border-rose-blush shadow-xs space-y-1">
+                                <p class="text-xs font-bold uppercase tracking-wider text-rose-deep">Baki Kedai (<span id="commCardStoreRateLabel">80%</span>)</p>
+                                <p id="commTotalStore" class="font-serif text-2xl sm:text-3xl font-bold text-sage-dark">RM 0.00</p>
+                                <p class="text-xs text-charcoal/70">Baki bersih untuk kedai bunga</p>
+                            </div>
+                        </div>
+
+                        <!-- Tetapan Pantas Peratus Komisen -->
+                        <form onsubmit="saveCommissionSettings(event)" class="bg-white rounded-2xl p-4 sm:p-5 border border-borderSoft flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                            <div class="flex-1 max-w-xs">
+                                <label class="block text-xs sm:text-sm font-semibold text-charcoal/85 mb-1">Peratus Komisen (%)</label>
+                                <input type="number" id="settingCommissionRate" min="0" max="100" step="0.5" required class="w-full rounded-xl bg-cream border border-borderSoft px-3.5 py-2.5 text-sm font-bold text-sage-dark focus:outline-none focus:ring-2 focus:ring-sage/40">
+                            </div>
+                            <button type="submit" class="px-5 py-2.5 rounded-full bg-rose-deep hover:bg-rose-dusty text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 shrink-0">
+                                <i data-lucide="save" class="w-4 h-4"></i> Simpan Peratus
+                            </button>
+                        </form>
+
+                        <!-- Jadual Penyata Komisen Setiap Tempahan -->
+                        <div class="bg-white rounded-2xl border border-borderSoft overflow-hidden">
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left text-xs sm:text-sm">
+                                    <thead class="bg-creamDark/80 text-sage-dark font-bold border-b border-borderSoft">
+                                        <tr>
+                                            <th class="py-3 px-4">No. Tempahan</th>
+                                            <th class="py-3 px-4">Tarikh</th>
+                                            <th class="py-3 px-4">Nama Pelanggan</th>
+                                            <th class="py-3 px-4 text-right">Jumlah Bayaran (RM)</th>
+                                            <th class="py-3 px-4 text-right text-sage-dark">Komisen (<span id="commThRateLabel">20%</span>)</th>
+                                            <th class="py-3 px-4 text-right text-rose-deep">Baki Kedai (<span id="commThStoreRateLabel">80%</span>)</th>
+                                            <th class="py-3 px-4">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="commissionTableBody" class="divide-y divide-borderSoft/70"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 5: GALERI MOMEN PELANGGAN (UGC) -->
+                    <div id="adminPanel-ugc" class="hidden space-y-5">
+                        <div>
+                            <h4 class="font-serif text-lg font-bold text-sage-dark">Urus Galeri Momen Pelanggan (UGC)</h4>
+                            <p class="text-xs sm:text-sm text-charcoal/70">Tambah atau padam gambar pelanggan yang tag <strong>@cinta_micasa</strong> / <strong>#CintaMicasa</strong>.</p>
+                        </div>
+
+                        <form onsubmit="addUgcItem(event)" class="bg-white rounded-2xl p-5 border border-borderSoft grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                            <div>
+                                <label class="block text-xs font-semibold text-charcoal/80 mb-1">URL Gambar Pelanggan *</label>
+                                <input type="url" id="ugcImageInput" required placeholder="https://..." class="w-full rounded-xl bg-cream border border-borderSoft px-3 py-2 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-charcoal/80 mb-1">Kapsyen / Ucapan *</label>
+                                <input type="text" id="ugcCaptionInput" required placeholder="Contoh: Cantik sangat bouquet ni!" class="w-full rounded-xl bg-cream border border-borderSoft px-3 py-2 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-charcoal/80 mb-1">Nama / @Handle Pelanggan</label>
+                                <input type="text" id="ugcAuthorInput" placeholder="Contoh: @ainaroslan" class="w-full rounded-xl bg-cream border border-borderSoft px-3 py-2 text-sm">
+                            </div>
+                            <div class="sm:col-span-3 flex justify-end">
+                                <button type="submit" class="px-5 py-2.5 rounded-full bg-sage-dark hover:bg-sage text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5">
+                                    <i data-lucide="plus" class="w-4 h-4"></i> Tambah Momen Pelanggan
+                                </button>
+                            </div>
+                        </form>
+
+                        <div id="adminUgcList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+                    </div>
+
+                    <!-- TAB 6: GALERI IG -->
+                    <div id="adminPanel-gallery" class="hidden space-y-4">
+                        <div>
+                            <h4 class="font-serif text-lg font-bold text-sage-dark">Tetapan Galeri Instagram (Swipe Carousel 4:5)</h4>
+                            <p class="text-xs sm:text-sm text-charcoal/70">Menarik gambar secara automatik daripada Behold.so JSON Feed. Jika gagal dimuatkan, 6 gambar demo pastel akan digunakan.</p>
+                        </div>
+                        <form onsubmit="saveIgSettings(event)" class="bg-white rounded-2xl p-5 border border-borderSoft space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs sm:text-sm font-semibold text-charcoal/80 mb-1">Nama Akaun Instagram</label>
+                                    <input type="text" id="settingIgHandle" placeholder="@cinta_micasa" class="w-full rounded-xl bg-cream border border-borderSoft px-3.5 py-2.5 text-sm text-charcoal">
+                                </div>
+                                <div>
+                                    <label class="block text-xs sm:text-sm font-semibold text-charcoal/80 mb-1">Behold.so Feed ID</label>
+                                    <input type="text" id="settingIgFeedId" placeholder="CueBW3KyDRpi43Vxzu0N" class="w-full rounded-xl bg-cream border border-borderSoft px-3.5 py-2.5 text-sm font-mono text-charcoal">
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap justify-end gap-2.5">
+                                <button type="button" onclick="resetIgSettings()" class="px-4 py-2.5 rounded-full bg-cream hover:bg-rose-pastel text-charcoal hover:text-rose-deep border border-borderSoft text-xs sm:text-sm font-semibold">Reset Lalai</button>
+                                <button type="submit" class="px-6 py-2.5 rounded-full bg-sage-dark hover:bg-sage text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5">
+                                    <i data-lucide="save" class="w-4 h-4"></i> Simpan Galeri IG
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- TAB 7: TETAPAN PEMBAYARAN -->
+                    <div id="adminPanel-payment" class="hidden space-y-4">
+                        <div>
+                            <h4 class="font-serif text-lg font-bold text-sage-dark">Tetapan Pembayaran (toyyibPay &amp; WhatsApp Owner Kedai)</h4>
+                            <p class="text-xs sm:text-sm text-charcoal/70">Nota rujukan Secret Key/Category Code disimpan secara lokal. Untuk produksi, letakkan kunci rahsia sebenar dalam <em>Environment Variables</em> Vercel (<span class="font-mono">TOYYIBPAY_SECRET_KEY</span> &amp; <span class="font-mono">TOYYIBPAY_CATEGORY_CODE</span>).</p>
+                        </div>
+                        <form onsubmit="savePaymentSettings(event)" class="bg-white rounded-2xl p-5 border border-borderSoft space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs sm:text-sm font-semibold text-charcoal/80 mb-1">Nombor WhatsApp Owner Kedai (tanpa +)</label>
+                                    <input type="text" id="settingAdminWhatsapp" placeholder="601133161130" class="w-full rounded-xl bg-cream border border-borderSoft px-3.5 py-2.5 text-sm font-mono text-charcoal">
+                                </div>
+                                <div class="flex items-center justify-between bg-cream rounded-xl px-4 py-3 border border-borderSoft">
+                                    <div>
+                                        <p class="text-sm font-semibold text-charcoal">Mod Sandbox toyyibPay</p>
+                                        <p class="text-xs text-charcoal/65">Aktifkan untuk simulasi / ujian</p>
+                                    </div>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" id="settingTpSandbox" class="sr-only peer">
+                                        <div class="w-11 h-6 bg-borderSoft peer-focus:outline-none rounded-full peer peer-checked:bg-sage-dark after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
+                                    </label>
+                                </div>
+                                <div>
+                                    <label class="block text-xs sm:text-sm font-semibold text-charcoal/80 mb-1">Nota User Secret Key toyyibPay</label>
+                                    <input type="text" id="settingTpSecretKey" placeholder="Simpan nota rujukan sahaja" class="w-full rounded-xl bg-cream border border-borderSoft px-3.5 py-2.5 text-xs font-mono text-charcoal">
+                                </div>
+                                <div>
+                                    <label class="block text-xs sm:text-sm font-semibold text-charcoal/80 mb-1">Nota Category Code toyyibPay</label>
+                                    <input type="text" id="settingTpCategoryCode" placeholder="Contoh: abc123xy" class="w-full rounded-xl bg-cream border border-borderSoft px-3.5 py-2.5 text-xs font-mono text-charcoal">
+                                </div>
+                            </div>
+                            <div class="flex justify-end">
+                                <button type="submit" class="px-6 py-2.5 rounded-full bg-sage-dark hover:bg-sage text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5">
+                                    <i data-lucide="save" class="w-4 h-4"></i> Simpan Tetapan Pembayaran
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- TAB 8: TETAPAN PENGHANTARAN -->
+                    <div id="adminPanel-shipping" class="hidden space-y-4">
+                        <div>
+                            <h4 class="font-serif text-lg font-bold text-sage-dark">Tetapan Kadar Penghantaran</h4>
+                            <p class="text-xs sm:text-sm text-charcoal/70">Tetapkan kadar caj untuk ketiga-tiga pilihan penghantaran.</p>
+                        </div>
+                        <form onsubmit="saveShippingSettings(event)" class="bg-white rounded-2xl p-5 border border-borderSoft space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <div>
+                                    <label class="block text-xs sm:text-sm font-semibold text-charcoal/80 mb-1">Ambil Sendiri (RM)</label>
+                                    <input type="number" id="settingPickupFee" step="0.50" min="0" required class="w-full rounded-xl bg-cream border border-borderSoft px-3.5 py-2.5 text-sm font-bold text-charcoal">
+                                </div>
+                                <div>
+                                    <label class="block text-xs sm:text-sm font-semibold text-charcoal/80 mb-1">Lalamove Manual (Anggaran RM)</label>
+                                    <input type="number" id="settingLalamoveFee" step="0.50" min="0" required class="w-full rounded-xl bg-cream border border-borderSoft px-3.5 py-2.5 text-sm font-bold text-charcoal">
+                                </div>
+                                <div>
+                                    <label class="block text-xs sm:text-sm font-semibold text-charcoal/80 mb-1">Penghantaran Kedai (RM)</label>
+                                    <input type="number" id="settingStoreFee" step="0.50" min="0" required class="w-full rounded-xl bg-cream border border-borderSoft px-3.5 py-2.5 text-sm font-bold text-charcoal">
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="block text-xs sm:text-sm font-semibold text-charcoal/80 mb-1">Alamat Ambil Sendiri (Self-Pickup)</label>
+                                    <input type="text" id="settingPickupLocation" required class="w-full rounded-xl bg-cream border border-borderSoft px-3.5 py-2.5 text-sm text-charcoal">
+                                </div>
+                                <div>
+                                    <label class="block text-xs sm:text-sm font-semibold text-charcoal/80 mb-1">Nota Lalamove Manual</label>
+                                    <textarea id="settingLalamoveNote" rows="2" required class="w-full rounded-xl bg-cream border border-borderSoft px-3.5 py-2.5 text-sm text-charcoal"></textarea>
+                                </div>
+                            </div>
+                            <div class="flex justify-end">
+                                <button type="submit" class="px-6 py-2.5 rounded-full bg-sage-dark hover:bg-sage text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5">
+                                    <i data-lucide="save" class="w-4 h-4"></i> Simpan Tetapan Penghantaran
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== NOTIFIKASI TOAST ==================== -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==================== JAVASCRIPT LENGKAP ==================== -->
+    <script>
+        // ---- KONFIGURASI ADMIN & FIREBASE ----
+        const ALLOWED_ADMIN_EMAIL = 'EMEL_ADMIN_KAU@gmail.com';
+        const DEMO_ADMIN_PASSWORDS = ['cintamicasa123', 'florakasih123'];
+        window.FIREBASE_CONFIG = null; // Gantikan dengan objek firebaseConfig anda untuk aktifkan Firebase Auth & Firestore
+
+        let fbAuth = null;
+        let fbDb = null;
+        let isFirebaseReady = false;
+        let isAdminAuthenticated = false;
+
+        const STORAGE_KEYS = {
+            products: 'cm_complete_products',
+            orders: 'cm_complete_orders',
+            settings: 'cm_complete_settings',
+            ugc: 'cm_complete_ugc',
+            pendingOrder: 'cm_pending_order'
+        };
+
+        const DEFAULT_BEHOLD_FEED_ID = 'CueBW3KyDRpi43Vxzu0N';
+        const CATEGORIES = ['Semua', 'Rose', 'Sunflower', 'Graduation', 'Surprise'];
+
+        const DEFAULT_PRODUCTS = [
+            {
+                id: 'p1',
+                name: 'Seri Mawar Pastel',
+                category: 'Rose',
+                price: 129,
+                desc: '12 kuntum mawar merah jambu pastel segar bersama daun eucalyptus dan balutan lembut.',
+                image: 'https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 'p2',
+                name: 'Mawar Baldu Romantik',
+                category: 'Rose',
+                price: 149,
+                desc: 'Gubahan klasik mawar merah baldu untuk kejutan ulang tahun dan hari istimewa.',
+                image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 'p3',
+                name: 'Mentari Ceria Sunflower',
+                category: 'Sunflower',
+                price: 98,
+                desc: '5 kuntum bunga matahari segar berserta baby breath putih untuk aura positif.',
+                image: 'https://images.unsplash.com/photo-1591886960571-74d43a9d4166?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 'p4',
+                name: 'Graduan Gemilang Bouquet',
+                category: 'Graduation',
+                price: 115,
+                desc: 'Gabungan mawar pic, bunga matahari dan tag tahniah konvokesyen eksklusif.',
+                image: 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 'p5',
+                name: 'Kejutan Tulip Krim',
+                category: 'Surprise',
+                price: 138,
+                desc: 'Gubahan tulip rona krim minimalis yang elegan untuk kejutan manis tersayang.',
+                image: 'https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 'p6',
+                name: 'Surprise Pastel Harmony',
+                category: 'Surprise',
+                price: 125,
+                desc: 'Campuran mawar pic, carnation krim dan dedaunan botani segar pilihan florist.',
+                image: 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=700&q=80'
+            }
+        ];
+
+        const DEMO_IG_POSTS = [
+            { image: 'https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=640&h=800&q=80', caption: 'Gubahan pagi Seri Mawar Pastel untuk kejutan hari lahir.', likes: 248 },
+            { image: 'https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=640&h=800&q=80', caption: 'Tulip Krim Elegan — lembut, tenang dan cukup manis.', likes: 312 },
+            { image: 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=640&h=800&q=80', caption: 'Gabungan warna peach & cream kegemaran pelanggan Puchong.', likes: 196 },
+            { image: 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=640&h=800&q=80', caption: 'Sentuhan pastel musim semi dengan balutan Korean wrap.', likes: 284 },
+            { image: 'https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=640&h=800&q=80', caption: 'Klasik dan elegan — bouquet ros segar siap dihantar.', likes: 215 },
+            { image: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=640&h=800&q=80', caption: 'Tempahan minggu ini penuh dengan kasih & warna lembut.', likes: 341 }
+        ];
+
+        const DEFAULT_UGC = [
+            { id: 'u1', image: 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=500&h=625&q=80', caption: 'Terima kasih Cinta Micasa! Mak suka sangat bouquet ni.', author: '@syafiqah_m' },
+            { id: 'u2', image: 'https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=500&h=625&q=80', caption: 'Penghantaran pantas & bunga wangi segar. #CintaMicasa', author: '@ainaroslan' },
+            { id: 'u3', image: 'https://images.unsplash.com/photo-1591886960571-74d43a9d4166?auto=format&fit=crop&w=500&h=625&q=80', caption: 'Kejutan konvo menjadi! Confirm repeat order lagi.', author: '@farah.nadia' },
+            { id: 'u4', image: 'https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=500&h=625&q=80', caption: 'Balutan kemas sangat & warna riben cantik gila!', author: '@haziqah_k' }
+        ];
+
+        const WRAPPER_OPTIONS = [
+            { id: 'kraft-cream', name: 'Kraft Cream Minimalist', note: 'Cadangan: Paling sesuai tema lembut', price: 0, swatch: '#F0E6D6', border: '#D4C2A8' },
+            { id: 'blush-pink', name: 'Blush Pink Korean Wrap', note: 'Cadangan: Manis & romantik', price: 0, swatch: '#F2CFD6', border: '#DDAEB8' },
+            { id: 'sage-matte', name: 'Sage Green Matte', note: 'Cadangan: Segar & botani moden', price: 0, swatch: '#C6D8C8', border: '#9DB8A1' },
+            { id: 'pearl-organza', name: 'Pearl White Organza', note: 'Lapisan kain nipis mewah (+RM5)', price: 5, swatch: '#FAF8F5', border: '#DDD6CA' },
+            { id: 'luxury-black', name: 'Luxury Black Gold', note: 'Gaya eksklusif & kontras (+RM6)', price: 6, swatch: '#272725', border: '#C9A45C' }
+        ];
+
+        const RIBBON_OPTIONS = [
+            { id: 'dusty-rose', name: 'Dusty Rose Satin', note: 'Cadangan: Padan dengan Cream / Pink', price: 0, swatch: '#C9828D' },
+            { id: 'ivory-cream', name: 'Ivory Cream Silk', note: 'Cadangan: Minimalis & suci', price: 0, swatch: '#EFE7DA' },
+            { id: 'forest-green', name: 'Forest Green Velvet', note: 'Cadangan: Tema botani mewah (+RM2)', price: 2, swatch: '#2C4332' },
+            { id: 'champagne-gold', name: 'Champagne Gold', note: 'Sentuhan berkilau elegan (+RM2)', price: 2, swatch: '#D6B778' },
+            { id: 'soft-lilac', name: 'Soft Lilac', note: 'Ceria & lembut dipandang', price: 0, swatch: '#C8B8D6' }
+        ];
+
+        const CARD_OPTIONS = [
+            { id: 'none', name: 'Tiada Kad', desc: 'Tiada kad ucapan disertakan', price: 0 },
+            { id: 'mini', name: 'Saiz Mini (8cm x 5cm)', desc: 'Ringkas & comel untuk ucapan pendek', price: 3 },
+            { id: 'large', name: 'Saiz Besar (A6)', desc: 'Ruang luas untuk ucapan bermakna', price: 6 }
+        ];
+
+        const ORDER_STATUSES = ['Baharu', 'Sedang Digubah', 'Sedia Diambil / Dihantar', 'Selesai'];
+
+        const DEFAULT_SETTINGS = {
+            igHandle: '@cinta_micasa',
+            igFeedId: DEFAULT_BEHOLD_FEED_ID,
+            adminWhatsapp: '601133161130',
+            commissionRate: 20,
+            tpSandbox: true,
+            tpSecretKey: '',
+            tpCategoryCode: '',
+            pickupFee: 0,
+            lalamoveFee: 0,
+            storeDeliveryFee: 15,
+            pickupLocation: 'Puchong, Selangor (Alamat tepat dikongsi selepas pengesahan)',
+            lalamoveNote: 'Caj Lalamove dikira secara manual mengikut jarak sebenar dan akan dimaklumkan melalui WhatsApp.'
+        };
+
+        // ---- STATE APLIKASI ----
+        let products = [];
+        let orders = [];
+        let ugcItems = [];
+        let settings = { ...DEFAULT_SETTINGS };
+        let cart = [];
+        let activeCategory = 'Semua';
+        let searchQuery = '';
+        let selectedWrapperId = 'kraft-cream';
+        let selectedRibbonId = 'dusty-rose';
+        let selectedCardId = 'none';
+        let selectedPaymentMethod = 'toyyibpay';
+        let selectedDeliveryMethod = 'pickup';
+
+        // ---- HELPER LOCALSTORAGE ----
+        function loadData() {
+            try {
+                const p = JSON.parse(localStorage.getItem(STORAGE_KEYS.products) || 'null');
+                products = Array.isArray(p) && p.length ? p : [...DEFAULT_PRODUCTS];
+            } catch { products = [...DEFAULT_PRODUCTS]; }
+
+            try {
+                const o = JSON.parse(localStorage.getItem(STORAGE_KEYS.orders) || 'null');
+                orders = Array.isArray(o) ? o : [];
+            } catch { orders = []; }
+
+            try {
+                const u = JSON.parse(localStorage.getItem(STORAGE_KEYS.ugc) || 'null');
+                ugcItems = Array.isArray(u) && u.length ? u : [...DEFAULT_UGC];
+            } catch { ugcItems = [...DEFAULT_UGC]; }
+
+            try {
+                const s = JSON.parse(localStorage.getItem(STORAGE_KEYS.settings) || 'null');
+                settings = { ...DEFAULT_SETTINGS, ...(s || {}) };
+            } catch { settings = { ...DEFAULT_SETTINGS }; }
+        }
+
+        function saveData() {
+            localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(products));
+            localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(orders));
+            localStorage.setItem(STORAGE_KEYS.ugc, JSON.stringify(ugcItems));
+            localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(settings));
+        }
+
+        // ---- FIREBASE INITIALIZATION ----
+        function initFirebase() {
+            const cfg = window.FIREBASE_CONFIG;
+            if (cfg && cfg.apiKey && cfg.projectId && typeof firebase !== 'undefined') {
+                try {
+                    const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(cfg);
+                    fbAuth = firebase.auth(app);
+                    fbDb = firebase.firestore(app);
+                    isFirebaseReady = true;
+
+                    const badge = document.getElementById('adminSyncBadge');
+                    if (badge) badge.textContent = 'Disambung ke Firebase Auth & Firestore';
+
+                    fbAuth.onAuthStateChanged(user => {
+                        if (user && (user.email || '').toLowerCase() === ALLOWED_ADMIN_EMAIL.toLowerCase()) {
+                            isAdminAuthenticated = true;
+                            updateAdminAuthUI();
+                            syncOrdersFromFirestore();
+                        } else {
+                            if (user) fbAuth.signOut();
+                            isAdminAuthenticated = false;
+                            updateAdminAuthUI();
+                        }
+                    });
+                } catch (err) {
+                    console.warn('Firebase gagal dimulakan, guna mod demo:', err);
+                    isFirebaseReady = false;
+                }
+            }
+        }
+
+        async function syncOrdersFromFirestore() {
+            if (!isFirebaseReady || !fbDb) return;
+            try {
+                const snap = await fbDb.collection('orders').orderBy('createdAt', 'desc').get();
+                if (!snap.empty) {
+                    orders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                    saveData();
+                    updateAdminBadge();
+                    renderAdminOrders();
+                    renderAdminCRM();
+                    renderAdminCommission();
+                }
+            } catch (err) {
+                console.warn('Ralat membaca Firestore:', err.message);
+            }
+        }
+
+        async function saveOrderToDatabase(order) {
+            const existingIdx = orders.findIndex(o => o.refCode === order.refCode);
+            if (existingIdx === -1) {
+                orders.unshift(order);
+            } else {
+                orders[existingIdx] = order;
+            }
+            saveData();
+            updateAdminBadge();
+
+            if (isFirebaseReady && fbDb) {
+                try {
+                    await fbDb.collection('orders').doc(order.id).set(order, { merge: true });
+                    const custId = (order.buyerPhone || order.buyerName).replace(/\s+/g, '');
+                    await fbDb.collection('customers').doc(custId).set({
+                        name: order.buyerName,
+                        phone: order.buyerPhone,
+                        email: order.buyerEmail || '-',
+                        address: order.buyerAddress || '-',
+                        lastOrderRef: order.refCode,
+                        lastOrderAt: order.createdAt
+                    }, { merge: true });
+                } catch (err) {
+                    console.warn('Gagal simpan ke Firestore:', err.message);
+                }
+            }
+        }
+
+        function setMinDate() {
+            const input = document.getElementById('deliveryDateInput');
+            if (!input) return;
+            const today = new Date().toISOString().split('T')[0];
+            input.min = today;
+            if (!input.value) input.value = today;
+        }
+
+        // ---- 2. HERO GALERI INSTAGRAM 4:5 SWIPE CAROUSEL ----
+        function scrollIgCarousel(direction) {
+            const track = document.getElementById('igSwipeTrack');
+            if (!track) return;
+            const slide = track.querySelector('.ig-slide-item');
+            const step = slide ? slide.getBoundingClientRect().width + 16 : track.clientWidth * 0.8;
+            track.scrollBy({ left: direction * step, behavior: 'smooth' });
+        }
+
+        function goToIgSlide(index) {
+            const track = document.getElementById('igSwipeTrack');
+            if (!track) return;
+            const slides = track.querySelectorAll('.ig-slide-item');
+            if (slides[index]) {
+                slides[index].scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+            }
+        }
+
+        function updateIgDots() {
+            const track = document.getElementById('igSwipeTrack');
+            const dots = document.querySelectorAll('.ig-carousel-dot');
+            if (!track || dots.length === 0) return;
+            const firstSlide = track.querySelector('.ig-slide-item');
+            if (!firstSlide) return;
+            const step = firstSlide.getBoundingClientRect().width + 16;
+            const activeIndex = Math.min(dots.length - 1, Math.max(0, Math.round(track.scrollLeft / step)));
+            dots.forEach((dot, i) => {
+                if (i === activeIndex) {
+                    dot.classList.add('w-6', 'bg-sage-dark');
+                    dot.classList.remove('w-2', 'bg-sage-soft');
+                } else {
+                    dot.classList.remove('w-6', 'bg-sage-dark');
+                    dot.classList.add('w-2', 'bg-sage-soft');
+                }
+            });
+        }
+
+        function renderIgCarouselSlides(posts, igUrl) {
+            const container = document.getElementById('heroIgGalleryContainer');
+            if (!container) return;
+
+            container.innerHTML = `
+                <div class="relative w-full max-w-5xl mx-auto">
+                    <button type="button" onclick="scrollIgCarousel(-1)" aria-label="Gambar sebelum"
+                        class="hidden md:flex absolute -left-5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/95 hover:bg-white text-sage-dark border border-borderSoft shadow-md items-center justify-center transition-all active:scale-95">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+
+                    <div id="igSwipeTrack" onscroll="updateIgDots()"
+                        class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar gap-4 pb-1 px-1">
+                        ${posts.map(post => {
+                            const linkUrl = post.permalink || igUrl;
+                            const caption = (post.caption || 'Gubahan segar daripada Cinta Micasa').replace(/"/g, '&quot;');
+                            const likes = typeof post.likes === 'number' ? post.likes : null;
+                            return `
+                                <a href="${linkUrl}" target="_blank" rel="noopener noreferrer"
+                                   class="ig-slide-item snap-start shrink-0 w-[78%] sm:w-[44%] md:w-[calc((100%-2rem)/3)] aspect-[4/5] group relative rounded-[1.75rem] overflow-hidden border-2 sm:border-4 border-white bg-creamDark shadow-sm hover:shadow-xl transition-all duration-300">
+                                    <img src="${post.image}"
+                                         onerror="this.src='https://placehold.co/640x800/F5EFE6/2C4332?text=Cinta+Micasa'"
+                                         alt="${caption}"
+                                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                    <div class="absolute inset-0 bg-sage-dark/55 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-5 text-center text-white gap-1.5">
+                                        <i data-lucide="instagram" class="w-6 h-6"></i>
+                                        <span class="text-sm font-semibold line-clamp-2 leading-snug">${post.caption || 'Gubahan segar daripada Cinta Micasa'}</span>
+                                        ${likes !== null ? `<span class="text-xs text-rose-pastel font-bold flex items-center gap-1 mt-1"><i data-lucide="heart" class="w-3.5 h-3.5 fill-current"></i> ${likes}</span>` : ''}
+                                    </div>
+                                </a>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    <button type="button" onclick="scrollIgCarousel(1)" aria-label="Gambar seterusnya"
+                        class="hidden md:flex absolute -right-5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/95 hover:bg-white text-sage-dark border border-borderSoft shadow-md items-center justify-center transition-all active:scale-95">
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <div class="flex flex-col items-center gap-2 mt-4">
+                    <div class="flex items-center justify-center gap-1.5">
+                        ${posts.map((_, i) => `
+                            <button type="button" onclick="goToIgSlide(${i})" aria-label="Slaid ${i + 1}"
+                                class="ig-carousel-dot h-2 rounded-full transition-all duration-300 ${i === 0 ? 'w-6 bg-sage-dark' : 'w-2 bg-sage-soft hover:bg-sage'}"></button>
+                        `).join('')}
+                    </div>
+                    <p class="text-xs sm:text-sm font-medium text-charcoal/65 flex items-center gap-1.5">
+                        <i data-lucide="move-horizontal" class="w-4 h-4 text-rose-deep"></i>
+                        <span>Swipe untuk lihat lagi</span>
+                    </p>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        async function renderHeroIgGallery() {
+            const handle = (settings.igHandle || '@cinta_micasa').trim();
+            const cleanHandle = handle.replace(/^@/, '') || 'cinta_micasa';
+            const igUrl = 'https://www.instagram.com/' + cleanHandle + '/';
+
+            const badge = document.getElementById('heroIgHandleBadge');
+            const followLink = document.getElementById('heroIgFollowLink');
+            if (badge) badge.textContent = handle.startsWith('@') ? handle : '@' + handle;
+            if (followLink) followLink.href = igUrl;
+
+            // Paparkan fallback demo dahulu supaya tiada ruang kosong
+            renderIgCarouselSlides(DEMO_IG_POSTS, igUrl);
+
+            const feedId = (settings.igFeedId || DEFAULT_BEHOLD_FEED_ID).trim();
+            if (!feedId) return;
+
+            try {
+                const res = await fetch('https://feeds.behold.so/' + encodeURIComponent(feedId), { cache: 'no-store' });
+                if (!res.ok) throw new Error('Feed tidak dapat dicapai');
+                const data = await res.json();
+                const rawPosts = Array.isArray(data) ? data : (Array.isArray(data.posts) ? data.posts : []);
+                if (!rawPosts.length) return;
+
+                const mappedPosts = rawPosts.map(item => ({
+                    image: item.sizes?.large?.mediaUrl || item.sizes?.medium?.mediaUrl || item.mediaUrl || item.thumbnailUrl || '',
+                    caption: item.prunedCaption || item.caption || 'Gubahan segar daripada Cinta Micasa',
+                    permalink: item.permalink || igUrl,
+                    likes: typeof item.likeCount === 'number' ? item.likeCount : null
+                })).filter(p => Boolean(p.image));
+
+                if (mappedPosts.length > 0) {
+                    renderIgCarouselSlides(mappedPosts, igUrl);
+                }
+            } catch (err) {
+                console.info('Fallback demo galeri IG digunakan:', err.message);
+            }
+        }
+
+        // ---- 3. KATALOG BOUQUET READYMADE ----
+        function renderCategoryFilters() {
+            document.getElementById('categoryFilterBar').innerHTML = CATEGORIES.map(cat => {
+                const active = activeCategory === cat;
+                return `
+                    <button type="button" onclick="selectCategory('${cat}')"
+                        class="px-5 py-2.5 rounded-full text-sm font-semibold transition-all border ${active ? 'bg-sage-dark text-white border-sage-dark shadow-xs' : 'bg-white text-charcoal/85 border-borderSoft hover:bg-rose-pastel hover:text-rose-deep'}">
+                        ${cat}
+                    </button>`;
+            }).join('');
+        }
+
+        function selectCategory(cat) {
+            activeCategory = cat;
+            renderCategoryFilters();
+            renderCatalog();
+        }
+
+        function handleSearch(val) {
+            searchQuery = val.toLowerCase().trim();
+            renderCatalog();
+        }
+
+        function renderCatalog() {
+            const grid = document.getElementById('catalogGrid');
+            const filtered = products.filter(p => {
+                const matchCat = activeCategory === 'Semua' || p.category === activeCategory;
+                const matchQ = !searchQuery || p.name.toLowerCase().includes(searchQuery) || p.desc.toLowerCase().includes(searchQuery) || p.category.toLowerCase().includes(searchQuery);
+                return matchCat && matchQ;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full bg-white rounded-3xl p-10 text-center border border-borderSoft"><p class="font-serif text-lg font-bold text-sage-dark">Tiada Bouquet Ditemui</p><p class="text-sm text-charcoal/65 mt-1">Cuba pilih kategori lain atau tukar kata kunci carian.</p></div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(p => `
+                <article onclick="addToCartAndOpen('${p.id}')" class="group cursor-pointer bg-white rounded-[1.75rem] overflow-hidden border border-borderSoft shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col">
+                    <div class="relative aspect-[4/3] overflow-hidden bg-creamDark">
+                        <img src="${p.image}" onerror="this.src='https://placehold.co/600x450/F5EFE6/2C4332?text=Cinta+Micasa'" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-xs font-bold text-sage-dark border border-borderSoft shadow-xs">${p.category}</span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between gap-3.5">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-sage-dark group-hover:text-rose-deep transition-colors">${p.name}</h3>
+                            <p class="text-sm text-charcoal/75 mt-1.5 line-clamp-2">${p.desc}</p>
+                        </div>
+                        <div class="space-y-3">
+                            <p class="font-serif text-xl font-bold text-charcoal">RM ${Number(p.price).toFixed(2)}</p>
+                            <button type="button" onclick="event.stopPropagation(); addToCartAndOpen('${p.id}')" class="w-full py-3 rounded-full bg-rose-deep hover:bg-rose-dusty text-white text-sm font-semibold transition-all flex items-center justify-center gap-2 active:scale-95">
+                                <i data-lucide="arrow-right-circle" class="w-4 h-4"></i>
+                                Pilih &amp; Teruskan
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // ---- 4. MOMEN BERSAMA CINTA MICASA (UGC) ----
+        function renderUgcGallery() {
+            const grid = document.getElementById('ugcGalleryGrid');
+            const waBtn = document.getElementById('ugcShareWhatsappBtn');
+            const ownerPhone = sanitizeWhatsappNumber(settings.adminWhatsapp || '601133161130');
+            if (waBtn) {
+                const msg = encodeURIComponent('Hai Cinta Micasa! Saya nak kongsi gambar momen saya bersama bouquet #CintaMicasa.');
+                waBtn.href = `https://wa.me/${ownerPhone}?text=${msg}`;
+            }
+
+            if (!grid) return;
+            grid.innerHTML = ugcItems.map(item => `
+                <figure class="group relative rounded-3xl overflow-hidden border border-borderSoft bg-white shadow-xs hover:shadow-md transition-all flex flex-col">
+                    <div class="aspect-[4/5] overflow-hidden bg-creamDark">
+                        <img src="${item.image}" onerror="this.src='https://placehold.co/500x625/F5EFE6/2C4332?text=Cinta+Micasa'" alt="${(item.caption || '').replace(/"/g, '&quot;')}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <figcaption class="p-3.5 space-y-1 flex-1 flex flex-col justify-between">
+                        <p class="text-xs sm:text-sm text-charcoal/85 line-clamp-2 leading-snug">"${item.caption}"</p>
+                        <span class="text-xs font-bold text-rose-deep block pt-1">${item.author || '#CintaMicasa'}</span>
+                    </figcaption>
+                </figure>
+            `).join('');
+        }
+
+        // ---- 5. LACI TEMPAHAN 6 LANGKAH & LIVE CALCULATION ----
+        function addToCartAndOpen(productId) {
+            const p = products.find(x => x.id === productId);
+            if (!p) return;
+            const existing = cart.find(i => i.id === p.id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ id: p.id, name: p.name, price: Number(p.price), image: p.image, qty: 1 });
+            }
+            renderDrawer();
+            openCartDrawer();
+            showToast(`${p.name} ditambah ke troli!`);
+        }
+
+        function updateQty(idx, delta) {
+            if (!cart[idx]) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            renderDrawer();
+        }
+
+        function removeItem(idx) {
+            cart.splice(idx, 1);
+            renderDrawer();
+        }
+
+        function openCartDrawer() {
+            document.getElementById('cartDrawer').classList.remove('translate-x-full');
+            document.getElementById('cartOverlay').classList.remove('hidden');
+            renderDrawer();
+        }
+
+        function closeCartDrawer() {
+            document.getElementById('cartDrawer').classList.add('translate-x-full');
+            document.getElementById('cartOverlay').classList.add('hidden');
+        }
+
+        function getSelectedAddons() {
+            const wrapper = WRAPPER_OPTIONS.find(w => w.id === selectedWrapperId) || WRAPPER_OPTIONS[0];
+            const ribbon = RIBBON_OPTIONS.find(r => r.id === selectedRibbonId) || RIBBON_OPTIONS[0];
+            const card = CARD_OPTIONS.find(c => c.id === selectedCardId) || CARD_OPTIONS[0];
+            return { wrapper, ribbon, card };
+        }
+
+        function getDeliveryDetails() {
+            const pickupFee = Number(settings.pickupFee || 0);
+            const lalamoveFee = Number(settings.lalamoveFee || 0);
+            const storeFee = Number(settings.storeDeliveryFee || 15);
+            if (selectedDeliveryMethod === 'pickup') {
+                return { label: 'Ambil Sendiri (Self-Pickup)', fee: pickupFee, feeText: pickupFee === 0 ? 'Percuma' : `RM ${pickupFee.toFixed(2)}` };
+            }
+            if (selectedDeliveryMethod === 'lalamove') {
+                return { label: 'Lalamove Manual', fee: lalamoveFee, feeText: lalamoveFee === 0 ? 'Caj Manual (WhatsApp)' : `Anggaran RM ${lalamoveFee.toFixed(2)}` };
+            }
+            return { label: 'Penghantaran Kedai', fee: storeFee, feeText: `RM ${storeFee.toFixed(2)}` };
+        }
+
+        function renderDrawer() {
+            const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+            document.getElementById('cartBadge').textContent = totalQty;
+
+            const itemsBox = document.getElementById('cartItemsContainer');
+            const flowSteps = document.getElementById('checkoutFlowSteps');
+
+            if (cart.length === 0) {
+                itemsBox.innerHTML = `<div class="text-center py-6 space-y-1.5"><p class="font-serif text-base font-bold text-charcoal">Troli Masih Kosong</p><p class="text-xs sm:text-sm text-charcoal/65">Pilih bouquet readymade daripada katalog untuk mula menempah.</p></div>`;
+                flowSteps.classList.add('hidden');
+                lucide.createIcons();
+                return;
+            }
+
+            flowSteps.classList.remove('hidden');
+
+            // Langkah 1: Ringkasan Bunga
+            itemsBox.innerHTML = cart.map((item, idx) => `
+                <div class="flex items-center gap-3 p-3 rounded-2xl bg-cream border border-borderSoft">
+                    <img src="${item.image}" onerror="this.src='https://placehold.co/100x100/F5EFE6/2C4332?text=Bunga'" class="w-16 h-16 rounded-xl object-cover shrink-0 border border-borderSoft">
+                    <div class="flex-1 min-w-0">
+                        <p class="font-serif font-bold text-sm sm:text-base text-sage-dark truncate">${item.name}</p>
+                        <p class="text-sm font-bold text-charcoal mt-0.5">RM ${(item.price * item.qty).toFixed(2)}</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-white border border-borderSoft rounded-full px-2 py-1">
+                        <button type="button" onclick="updateQty(${idx}, -1)" class="w-6 h-6 rounded-full hover:bg-cream text-sm font-bold">-</button>
+                        <span class="text-sm font-bold w-5 text-center">${item.qty}</span>
+                        <button type="button" onclick="updateQty(${idx}, 1)" class="w-6 h-6 rounded-full hover:bg-cream text-sm font-bold">+</button>
+                    </div>
+                    <button type="button" onclick="removeItem(${idx})" class="p-1.5 text-charcoal/50 hover:text-rose-deep" aria-label="Buang">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            `).join('');
+
+            // Langkah 2: Kertas Pembalut
+            document.getElementById('wrapperOptionsContainer').innerHTML = WRAPPER_OPTIONS.map(w => {
+                const active = w.id === selectedWrapperId;
+                return `
+                    <button type="button" onclick="selectedWrapperId='${w.id}'; renderDrawer();" class="w-full p-3 rounded-2xl border text-left flex items-center justify-between gap-2.5 transition-all ${active ? 'bg-cream border-sage-dark ring-1 ring-sage-dark/30' : 'bg-white border-borderSoft hover:bg-cream/60'}">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-7 h-7 rounded-full border-2 shrink-0" style="background:${w.swatch}; border-color:${w.border};"></span>
+                            <div class="min-w-0">
+                                <p class="text-sm font-bold text-charcoal truncate">${w.name}</p>
+                                <p class="text-xs sm:text-sm text-sage">${w.note}</p>
+                            </div>
+                        </div>
+                        <span class="text-sm font-bold shrink-0 ${w.price === 0 ? 'text-emerald-700' : 'text-rose-deep'}">${w.price === 0 ? 'RM 0' : '+RM ' + w.price.toFixed(2)}</span>
+                    </button>`;
+            }).join('');
+
+            // Langkah 3: Warna Riben
+            document.getElementById('ribbonOptionsContainer').innerHTML = RIBBON_OPTIONS.map(r => {
+                const active = r.id === selectedRibbonId;
+                return `
+                    <button type="button" onclick="selectedRibbonId='${r.id}'; renderDrawer();" class="w-full p-3 rounded-2xl border text-left flex items-center justify-between gap-2.5 transition-all ${active ? 'bg-cream border-sage-dark ring-1 ring-sage-dark/30' : 'bg-white border-borderSoft hover:bg-cream/60'}">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-7 h-7 rounded-full border border-black/10 shrink-0" style="background:${r.swatch};"></span>
+                            <div class="min-w-0">
+                                <p class="text-sm font-bold text-charcoal truncate">${r.name}</p>
+                                <p class="text-xs sm:text-sm text-sage">${r.note}</p>
+                            </div>
+                        </div>
+                        <span class="text-sm font-bold shrink-0 ${r.price === 0 ? 'text-emerald-700' : 'text-rose-deep'}">${r.price === 0 ? 'RM 0' : '+RM ' + r.price.toFixed(2)}</span>
+                    </button>`;
+            }).join('');
+
+            // Langkah 4: Kad Ucapan
+            document.getElementById('cardOptionsContainer').innerHTML = CARD_OPTIONS.map(c => {
+                const active = c.id === selectedCardId;
+                return `
+                    <button type="button" onclick="selectedCardId='${c.id}'; renderDrawer();" class="w-full p-3 rounded-2xl border text-left flex items-center justify-between gap-2.5 transition-all ${active ? 'bg-cream border-sage-dark ring-1 ring-sage-dark/30' : 'bg-white border-borderSoft hover:bg-cream/60'}">
+                        <div class="min-w-0">
+                            <p class="text-sm font-bold text-charcoal">${c.name}</p>
+                            <p class="text-xs sm:text-sm text-charcoal/70">${c.desc}</p>
+                        </div>
+                        <span class="text-sm font-bold shrink-0 ${c.price === 0 ? 'text-emerald-700' : 'text-rose-deep'}">${c.price === 0 ? 'RM 0' : '+RM ' + c.price.toFixed(2)}</span>
+                    </button>`;
+            }).join('');
+            document.getElementById('cardMessageBox').classList.toggle('hidden', selectedCardId === 'none');
+
+            // Langkah 5: Kaedah Pembayaran
+            const methods = [
+                { id: 'toyyibpay', title: 'toyyibPay FPX', sub: `Perbankan Internet Malaysia • ${settings.tpSandbox ? 'Sandbox' : 'Live'}`, icon: 'landmark' },
+                { id: 'duitnow', title: 'QR DuitNow', sub: 'Imbas & pindah terus ke akaun kedai', icon: 'qr-code' }
+            ];
+            document.getElementById('paymentMethodsContainer').innerHTML = methods.map(m => {
+                const active = selectedPaymentMethod === m.id;
+                return `
+                    <button type="button" onclick="selectedPaymentMethod='${m.id}'; renderDrawer();" class="w-full p-3 rounded-2xl border text-left flex items-center gap-3 transition-all ${active ? 'bg-cream border-sage-dark ring-1 ring-sage-dark/30' : 'bg-white border-borderSoft hover:bg-cream/60'}">
+                        <div class="w-9 h-9 rounded-xl ${active ? 'bg-sage-dark text-white' : 'bg-sage-light text-sage-dark'} flex items-center justify-center shrink-0">
+                            <i data-lucide="${m.icon}" class="w-4 h-4"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-sm font-bold text-charcoal">${m.title}</p>
+                            <p class="text-xs text-charcoal/70">${m.sub}</p>
+                        </div>
+                    </button>`;
+            }).join('');
+            document.getElementById('duitnowQrBox').classList.toggle('hidden', selectedPaymentMethod !== 'duitnow');
+
+            // Langkah 6: Pilihan Penghantaran (Paling Bawah)
+            const delivOpts = [
+                { id: 'pickup', title: 'Ambil Sendiri (Self-Pickup)', sub: settings.pickupLocation, badge: Number(settings.pickupFee) === 0 ? 'Percuma' : `RM ${Number(settings.pickupFee).toFixed(2)}`, icon: 'store' },
+                { id: 'lalamove', title: 'Lalamove Manual', sub: settings.lalamoveNote, badge: Number(settings.lalamoveFee) === 0 ? 'Caj Manual' : `~RM ${Number(settings.lalamoveFee).toFixed(2)}`, icon: 'bike' },
+                { id: 'store', title: 'Penghantaran Kedai', sub: 'Hantar terus oleh pasukan Cinta Micasa', badge: `RM ${Number(settings.storeDeliveryFee).toFixed(2)}`, icon: 'truck' }
+            ];
+            document.getElementById('deliveryOptionsContainer').innerHTML = delivOpts.map(d => {
+                const active = selectedDeliveryMethod === d.id;
+                return `
+                    <button type="button" onclick="selectedDeliveryMethod='${d.id}'; renderDrawer();" class="w-full p-3 rounded-2xl border text-left flex items-start justify-between gap-3 transition-all ${active ? 'bg-cream border-sage-dark ring-1 ring-sage-dark/30' : 'bg-white border-borderSoft hover:bg-cream/60'}">
+                        <div class="flex items-start gap-2.5 min-w-0">
+                            <div class="w-8 h-8 rounded-lg ${active ? 'bg-sage-dark text-white' : 'bg-sage-light text-sage-dark'} flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="${d.icon}" class="w-4 h-4"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-sm font-bold text-charcoal">${d.title}</p>
+                                <p class="text-xs text-charcoal/70 line-clamp-2">${d.sub}</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-bold shrink-0 px-2.5 py-1 rounded-full bg-sage-light text-sage-dark">${d.badge}</span>
+                    </button>`;
+            }).join('');
+
+            const infoBox = document.getElementById('deliveryInfoBox');
+            if (selectedDeliveryMethod === 'pickup') {
+                infoBox.className = 'rounded-2xl p-3.5 text-sm leading-relaxed border bg-sage-light/60 border-sage-soft text-sage-dark';
+                infoBox.innerHTML = `<strong>Lokasi Pickup:</strong> ${settings.pickupLocation}`;
+            } else if (selectedDeliveryMethod === 'lalamove') {
+                infoBox.className = 'rounded-2xl p-3.5 text-sm leading-relaxed border bg-amber-50 border-amber-200 text-amber-900';
+                infoBox.innerHTML = `<strong>Nota Lalamove:</strong> ${settings.lalamoveNote}`;
+            } else {
+                infoBox.className = 'rounded-2xl p-3.5 text-sm leading-relaxed border bg-rose-pastel/70 border-rose-blush text-charcoal';
+                infoBox.innerHTML = `<strong>Penghantaran Kedai:</strong> Kadar tetap RM ${Number(settings.storeDeliveryFee).toFixed(2)} terus ke pintu penerima.`;
+            }
+
+            // Kiraan Harga Secara Langsung
+            const { wrapper, ribbon, card } = getSelectedAddons();
+            const deliv = getDeliveryDetails();
+            const bouquetSub = cart.reduce((s, i) => s + i.price * i.qty, 0);
+            const grandTotal = bouquetSub + wrapper.price + ribbon.price + card.price + deliv.fee;
+
+            document.getElementById('sumBouquet').textContent = `RM ${bouquetSub.toFixed(2)}`;
+            document.getElementById('sumWrapperLabel').textContent = `Pembalut (${wrapper.name})`;
+            document.getElementById('sumWrapperFee').textContent = `RM ${wrapper.price.toFixed(2)}`;
+            document.getElementById('sumRibbonLabel').textContent = `Riben (${ribbon.name})`;
+            document.getElementById('sumRibbonFee').textContent = `RM ${ribbon.price.toFixed(2)}`;
+            document.getElementById('sumCardLabel').textContent = `Kad (${card.name})`;
+            document.getElementById('sumCardFee').textContent = `RM ${card.price.toFixed(2)}`;
+            document.getElementById('sumDeliveryLabel').textContent = deliv.label;
+            document.getElementById('sumDeliveryFee').textContent = deliv.feeText;
+            document.getElementById('sumGrandTotal').textContent = `RM ${grandTotal.toFixed(2)}`;
+
+            document.getElementById('submitOrderBtnText').textContent = selectedPaymentMethod === 'toyyibpay'
+                ? 'Bayar dengan toyyibPay FPX'
+                : 'Sahkan Tempahan (QR DuitNow)';
+
+            lucide.createIcons();
+        }
+
+        // ---- 6. INTEGRASI TOYYIBPAY FPX + REDIRECT WHATSAPP ----
+        function handleCheckoutSubmit() {
+            const name = document.getElementById('buyerNameInput').value.trim();
+            const phone = document.getElementById('buyerPhoneInput').value.trim();
+            const email = document.getElementById('buyerEmailInput').value.trim();
+            const address = document.getElementById('buyerAddressInput').value.trim();
+            const date = document.getElementById('deliveryDateInput').value;
+            const slot = document.getElementById('deliverySlotInput').value;
+
+            if (!name || !phone) {
+                showToast('Sila isi Nama Pembeli dan No. Telefon WhatsApp di Langkah 5.', 'warning');
+                document.getElementById('buyerNameInput').focus();
+                return;
+            }
+            if (!date) {
+                showToast('Sila pilih tarikh penghantaran / ambil sendiri di Langkah 6.', 'warning');
+                return;
+            }
+
+            const { wrapper, ribbon, card } = getSelectedAddons();
+            const deliv = getDeliveryDetails();
+            const bouquetSub = cart.reduce((s, i) => s + i.price * i.qty, 0);
+            const grandTotal = bouquetSub + wrapper.price + ribbon.price + card.price + deliv.fee;
+            const refCode = `CM${Math.floor(10000 + Math.random() * 90000)}`;
+
+            const orderData = {
+                id: 'ord-' + Date.now(),
+                refCode,
+                billCode: '-',
+                buyerName: name,
+                buyerPhone: phone,
+                buyerEmail: email || '-',
+                buyerAddress: address || '-',
+                items: cart.map(i => ({ name: i.name, qty: i.qty, price: i.price })),
+                wrapperName: wrapper.name,
+                ribbonName: ribbon.name,
+                cardName: card.name,
+                cardMessage: selectedCardId === 'none' ? '-' : (document.getElementById('cardMessageInput').value.trim() || '-'),
+                deliveryLabel: deliv.label,
+                deliveryFeeText: deliv.feeText,
+                deliveryDate: date,
+                deliverySlot: slot,
+                bouquetTotal: grandTotal,
+                paymentMethod: selectedPaymentMethod === 'toyyibpay' ? 'toyyibPay FPX' : 'QR DuitNow',
+                paymentStatus: 'Menunggu Bayaran',
+                orderStatus: 'Baharu',
+                createdAt: new Date().toISOString()
+            };
+
+            if (selectedPaymentMethod === 'toyyibpay') {
+                payWithToyyibPay(orderData);
+            } else {
+                orderData.paymentStatus = 'Direkodkan (QR DuitNow)';
+                saveOrderToDatabase(orderData);
+                resetCartAfterOrder();
+                showReceipt(orderData);
+                showToast('Tempahan QR DuitNow berjaya direkodkan!');
+            }
+        }
+
+        async function payWithToyyibPay(orderData) {
+            localStorage.setItem(STORAGE_KEYS.pendingOrder, JSON.stringify(orderData));
+
+            try {
+                const res = await fetch('/api/create-bill', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        orderId: orderData.refCode,
+                        billName: `Cinta Micasa #${orderData.refCode}`,
+                        customerName: orderData.buyerName,
+                        customerEmail: orderData.buyerEmail !== '-' ? orderData.buyerEmail : 'customer@cintamicasa.my',
+                        customerPhone: orderData.buyerPhone,
+                        amountRM: orderData.bouquetTotal,
+                        returnUrl: window.location.origin + window.location.pathname
+                    })
+                });
+                if (!res.ok) throw new Error('Endpoint /api/create-bill tiada');
+                const data = await res.json();
+                if (data && data.paymentUrl) {
+                    showToast('Membawa anda ke halaman rasmi toyyibPay...');
+                    window.location.href = data.paymentUrl;
+                    return;
+                }
+                throw new Error('Tiada paymentUrl dipulangkan');
+            } catch (err) {
+                // Simulasi automatik untuk mod demo lokal
+                const demoBillCode = `CMDEMO${Math.floor(100 + Math.random() * 900)}`;
+                const simulatedOrder = {
+                    ...orderData,
+                    billCode: demoBillCode,
+                    paymentStatus: 'Dibayar (Simulasi toyyibPay FPX)'
+                };
+                localStorage.removeItem(STORAGE_KEYS.pendingOrder);
+                await saveOrderToDatabase(simulatedOrder);
+                resetCartAfterOrder();
+                showReceipt(simulatedOrder);
+                showToast(`Simulasi toyyibPay berjaya! BillCode: ${demoBillCode}`);
+            }
+        }
+
+        function checkToyyibPayReturn() {
+            const params = new URLSearchParams(window.location.search);
+            const statusId = params.get('status_id');
+            const billCode = params.get('billcode');
+
+            if (statusId === '1' && billCode) {
+                const rawOrder = localStorage.getItem(STORAGE_KEYS.pendingOrder);
+                if (rawOrder) {
+                    try {
+                        const savedOrder = JSON.parse(rawOrder);
+                        const finalOrder = {
+                            ...savedOrder,
+                            billCode,
+                            paymentStatus: 'Dibayar (toyyibPay FPX)'
+                        };
+                        saveOrderToDatabase(finalOrder);
+                        localStorage.removeItem(STORAGE_KEYS.pendingOrder);
+                        showReceipt(finalOrder);
+                        showToast(`Bayaran toyyibPay berjaya! BillCode: ${billCode}`);
+                        window.history.replaceState({}, document.title, window.location.pathname);
+                    } catch (e) {
+                        console.warn('Ralat membaca cm_pending_order:', e);
+                    }
+                }
+            }
+        }
+
+        function resetCartAfterOrder() {
+            cart = [];
+            selectedCardId = 'none';
+            document.getElementById('cardMessageInput').value = '';
+            closeCartDrawer();
+            renderDrawer();
+        }
+
+        let lastWhatsappOrderMessage = '';
+
+        function sanitizeWhatsappNumber(rawPhone) {
+            const digits = String(rawPhone || '').replace(/[\s+\-()]/g, '').replace(/\D/g, '');
+            return digits || '601133161130';
+        }
+
+        function buildWhatsappOrderMessage(o) {
+            const itemsText = Array.isArray(o.items)
+                ? o.items.map(i => `${i.qty}x ${i.name}`).join(', ')
+                : '-';
+            const cardDetail = o.cardMessage && o.cardMessage !== '-'
+                ? `${o.cardName} ("${o.cardMessage}")`
+                : `${o.cardName || 'Tiada Kad'}`;
+
+            // Kiraan automatik komisen & bersih kedai untuk mesej WhatsApp owner kedai
+            const commissionRate = Number(settings.commissionRate ?? 20);
+            const storeRate = Number((100 - commissionRate).toFixed(1));
+            const gross = Number(o.bouquetTotal ?? o.total ?? 0);
+            const commission = Number((gross * (commissionRate / 100)).toFixed(2));
+            const netPayout = Number((gross - commission).toFixed(2));
+
+            return [
+                '*TEMPAHAN CINTA MICASA (DISAHKAN)*',
+                `No. Tempahan: #${o.refCode || '-'}`,
+                `BillCode toyyibPay: ${o.billCode || '-'}`,
+                `Status Bayaran: ${o.paymentStatus || '-'}`,
+                '',
+                '*RINGKASAN BAYARAN (TOYYIBPAY):*',
+                `• Jumlah Bayaran Pelanggan (100%): RM${gross.toFixed(2)}`,
+                `• Tolak Komisen Platform (${commissionRate}%): -RM${commission.toFixed(2)}`,
+                `• *Jumlah Bersih Kedai / Payout (${storeRate}%): RM${netPayout.toFixed(2)}*`,
+                `• Kaedah: ${o.paymentMethod || '-'}`,
+                '',
+                '*Butiran Bouquet:*',
+                `• Produk: ${itemsText}`,
+                `• Kertas Pembalut: ${o.wrapperName || '-'}`,
+                `• Warna Riben: ${o.ribbonName || '-'}`,
+                `• Kad Ucapan: ${cardDetail}`,
+                '',
+                '*Maklumat Penghantaran:*',
+                `• Kaedah: ${o.deliveryLabel || '-'} (${o.deliveryFeeText || '-'})`,
+                `• Tarikh & Slot: ${o.deliveryDate || '-'} | ${o.deliverySlot || '-'}`,
+                `• Nama: ${o.buyerName || '-'}`,
+                `• No. Telefon: ${o.buyerPhone || '-'}`,
+                `• Alamat: ${o.buyerAddress || '-'}`
+            ].join('\n');
+        }
+
+        function copyWhatsappMessage() {
+            if (!lastWhatsappOrderMessage) return;
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = lastWhatsappOrderMessage;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast('Mesej tempahan berjaya disalin!');
+            } catch (err) {
+                showToast('Gagal menyalin mesej secara automatik.', 'warning');
+            }
+        }
+
+        function showReceipt(o) {
+            const adminPhone = sanitizeWhatsappNumber(settings.adminWhatsapp || '601133161130');
+            lastWhatsappOrderMessage = buildWhatsappOrderMessage(o);
+
+            document.getElementById('receiptContentBox').innerHTML = `
+                <div class="flex flex-wrap justify-between items-center gap-2 pb-2 border-b border-borderSoft">
+                    <span class="font-bold text-sage-dark">#${o.refCode} ${o.billCode && o.billCode !== '-' ? `• ${o.billCode}` : ''}</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">${o.paymentStatus}</span>
+                </div>
+                <p><strong>Pembeli:</strong> ${o.buyerName} (${o.buyerPhone})</p>
+                <p><strong>1. Bouquet:</strong> ${o.items.map(i => `${i.qty}x ${i.name}`).join(', ')}</p>
+                <p><strong>2. Kertas Pembalut:</strong> ${o.wrapperName}</p>
+                <p><strong>3. Warna Riben:</strong> ${o.ribbonName}</p>
+                <p><strong>4. Kad Ucapan:</strong> ${o.cardName} ${o.cardMessage !== '-' ? `— <em>"${o.cardMessage}"</em>` : ''}</p>
+                <p><strong>5. Jumlah Dibayar (100%):</strong> <span class="font-bold text-sage-dark">RM ${Number(o.bouquetTotal).toFixed(2)}</span> (${o.paymentMethod})</p>
+                <p><strong>6. Penghantaran:</strong> ${o.deliveryLabel} (${o.deliveryFeeText})</p>
+                <p><strong>Tarikh &amp; Slot:</strong> ${o.deliveryDate} • ${o.deliverySlot}</p>
+            `;
+
+            const previewEl = document.getElementById('receiptWhatsappPreview');
+            if (previewEl) previewEl.textContent = lastWhatsappOrderMessage;
+
+            const waMessage = encodeURIComponent(lastWhatsappOrderMessage);
+            document.getElementById('receiptWhatsappLink').href = `https://wa.me/${adminPhone}?text=${waMessage}`;
+            const m = document.getElementById('receiptModal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeReceiptModal() {
+            const m = document.getElementById('receiptModal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        // ---- 7. LOG MASUK & PANEL ADMIN (URUS KEDAI) ----
+        function updateAdminAuthUI() {
+            const loginScreen = document.getElementById('adminLoginScreen');
+            const authArea = document.getElementById('adminAuthenticatedArea');
+            const logoutBtn = document.getElementById('adminLogoutBtn');
+
+            if (isAdminAuthenticated) {
+                loginScreen.classList.add('hidden');
+                authArea.classList.remove('hidden');
+                authArea.classList.add('flex');
+                logoutBtn.classList.remove('hidden');
+                logoutBtn.classList.add('flex');
+                renderAdminProducts();
+                renderAdminOrders();
+                renderAdminCRM();
+                renderAdminCommission();
+                renderAdminUgc();
+                populateIgSettingsForm();
+                populatePaymentSettingsForm();
+                populateShippingSettingsForm();
+            } else {
+                loginScreen.classList.remove('hidden');
+                authArea.classList.add('hidden');
+                authArea.classList.remove('flex');
+                logoutBtn.classList.add('hidden');
+                logoutBtn.classList.remove('flex');
+            }
+            lucide.createIcons();
+        }
+
+        function switchAdminTab(tab) {
+            ['products', 'orders', 'crm', 'commission', 'ugc', 'gallery', 'payment', 'shipping'].forEach(t => {
+                const btn = document.getElementById(`adminTabBtn-${t}`);
+                const panel = document.getElementById(`adminPanel-${t}`);
+                if (!btn || !panel) return;
+                const active = t === tab;
+                btn.className = active
+                    ? 'px-4 py-2.5 rounded-t-2xl text-xs font-bold bg-cream text-sage-dark border-t border-x border-borderSoft flex items-center gap-1.5 whitespace-nowrap'
+                    : 'px-4 py-2.5 rounded-t-2xl text-xs font-semibold text-charcoal/70 hover:text-sage-dark flex items-center gap-1.5 whitespace-nowrap';
+                panel.classList.toggle('hidden', !active);
+            });
+            if (tab === 'commission') renderAdminCommission();
+            if (tab === 'ugc') renderAdminUgc();
+            lucide.createIcons();
+        }
+
+        async function handleAdminLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('adminLoginEmail').value.trim();
+            const password = document.getElementById('adminLoginPassword').value;
+            const errBox = document.getElementById('adminLoginError');
+            errBox.classList.add('hidden');
+
+            if (email.toLowerCase() !== ALLOWED_ADMIN_EMAIL.toLowerCase()) {
+                errBox.textContent = 'Akses ditolak: Hanya emel admin yang didaftarkan dibenarkan log masuk.';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            if (isFirebaseReady && fbAuth) {
+                try {
+                    await fbAuth.signInWithEmailAndPassword(email, password);
+                    showToast('Berjaya log masuk sebagai Admin (Firebase)!');
+                } catch (err) {
+                    errBox.textContent = 'Gagal log masuk Firebase: ' + err.message;
+                    errBox.classList.remove('hidden');
+                }
+            } else {
+                if (DEMO_ADMIN_PASSWORDS.includes(password)) {
+                    isAdminAuthenticated = true;
+                    updateAdminAuthUI();
+                    showToast('Berjaya log masuk (Mod Demo Tempatan).');
+                } else {
+                    errBox.textContent = 'Kata laluan tidak tepat. Untuk mod demo gunakan: cintamicasa123';
+                    errBox.classList.remove('hidden');
+                }
+            }
+        }
+
+        async function handleAdminLogout() {
+            if (isFirebaseReady && fbAuth) {
+                await fbAuth.signOut();
+            }
+            isAdminAuthenticated = false;
+            document.getElementById('adminLoginPassword').value = '';
+            updateAdminAuthUI();
+            showToast('Anda telah log keluar daripada Panel Admin.');
+        }
+
+        function openAdminModal() {
+            const m = document.getElementById('adminModal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+            updateAdminAuthUI();
+        }
+
+        function closeAdminModal() {
+            const m = document.getElementById('adminModal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function updateAdminBadge() {
+            const badge = document.getElementById('adminOrdersCount');
+            if (badge) badge.textContent = orders.length;
+        }
+
+        // Tab 1: Urus Produk
+        function renderAdminProducts() {
+            document.getElementById('adminProductsList').innerHTML = products.map(p => `
+                <div class="bg-white rounded-2xl p-3.5 border border-borderSoft flex items-center gap-3">
+                    <img src="${p.image}" onerror="this.src='https://placehold.co/100x100/F5EFE6/2C4332?text=Bunga'" class="w-16 h-16 rounded-xl object-cover shrink-0 border border-borderSoft">
+                    <div class="flex-1 min-w-0">
+                        <span class="text-[10px] font-bold text-sage uppercase">${p.category}</span>
+                        <h5 class="font-serif font-bold text-sm text-charcoal truncate">${p.name}</h5>
+                        <p class="text-xs font-bold text-sage-dark">RM ${Number(p.price).toFixed(2)}</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="editProduct('${p.id}')" class="px-3 py-1.5 rounded-full bg-sage-light text-sage-dark text-xs font-semibold hover:bg-sage-soft">Ubah</button>
+                        <button type="button" onclick="deleteProduct('${p.id}')" class="px-3 py-1.5 rounded-full bg-rose-pastel text-rose-deep text-xs font-semibold hover:bg-rose-blush">Padam</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openProductForm() {
+            document.getElementById('prodEditId').value = '';
+            document.getElementById('prodFormTitle').textContent = 'Tambah Bouquet Baharu';
+            document.getElementById('productForm').reset();
+            document.getElementById('productForm').classList.remove('hidden');
+        }
+
+        function editProduct(id) {
+            const p = products.find(x => x.id === id);
+            if (!p) return;
+            document.getElementById('prodEditId').value = p.id;
+            document.getElementById('prodFormTitle').textContent = `Ubah Bouquet: ${p.name}`;
+            document.getElementById('prodName').value = p.name;
+            document.getElementById('prodCategory').value = p.category;
+            document.getElementById('prodPrice').value = p.price;
+            document.getElementById('prodImage').value = p.image;
+            document.getElementById('prodDesc').value = p.desc;
+            document.getElementById('productForm').classList.remove('hidden');
+        }
+
+        function closeProductForm() {
+            document.getElementById('productForm').classList.add('hidden');
+        }
+
+        function saveProduct(e) {
+            e.preventDefault();
+            const editId = document.getElementById('prodEditId').value;
+            const payload = {
+                id: editId || ('p-' + Date.now()),
+                name: document.getElementById('prodName').value.trim(),
+                category: document.getElementById('prodCategory').value,
+                price: parseFloat(document.getElementById('prodPrice').value) || 0,
+                image: document.getElementById('prodImage').value.trim() || 'https://placehold.co/600x450/F5EFE6/2C4332?text=Cinta+Micasa',
+                desc: document.getElementById('prodDesc').value.trim()
+            };
+
+            if (editId) {
+                const idx = products.findIndex(x => x.id === editId);
+                if (idx !== -1) products[idx] = payload;
+                showToast('Produk berjaya dikemas kini!');
+            } else {
+                products.unshift(payload);
+                showToast('Bouquet baharu berjaya ditambah!');
+            }
+
+            saveData();
+            closeProductForm();
+            renderAdminProducts();
+            renderCatalog();
+        }
+
+        function deleteProduct(id) {
+            products = products.filter(x => x.id !== id);
+            saveData();
+            renderAdminProducts();
+            renderCatalog();
+            showToast('Produk telah dipadam.');
+        }
+
+        // Tab 2: Tempahan Masuk
+        function getCommissionSplit(amount) {
+            const rate = Number(settings.commissionRate ?? 20);
+            const total = Number(amount || 0);
+            const comm = Number((total * (rate / 100)).toFixed(2));
+            const store = Number((total - comm).toFixed(2));
+            return { rate, comm, store, storeRate: Number((100 - rate).toFixed(1)) };
+        }
+
+        function renderAdminOrders() {
+            updateAdminBadge();
+            const list = document.getElementById('adminOrdersList');
+            if (orders.length === 0) {
+                list.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center border border-borderSoft"><p class="font-serif text-base font-bold text-charcoal">Belum Ada Tempahan Masuk</p><p class="text-xs sm:text-sm text-charcoal/65 mt-1">Buat satu tempahan ujian untuk melihatnya muncul di sini.</p></div>`;
+                return;
+            }
+            list.innerHTML = orders.map(o => {
+                const split = getCommissionSplit(o.bouquetTotal);
+                return `
+                <div class="bg-white rounded-2xl p-4 border border-borderSoft space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderSoft pb-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-bold text-sage-dark">#${o.refCode}</span>
+                            ${o.billCode && o.billCode !== '-' ? `<span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">${o.billCode}</span>` : ''}
+                            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">${o.paymentStatus}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <select onchange="updateOrderStatus('${o.id}', this.value)" class="text-xs font-semibold rounded-full bg-cream border border-borderSoft px-3 py-1 text-sage-dark">
+                                ${ORDER_STATUSES.map(st => `<option value="${st}" ${(o.orderStatus || 'Baharu') === st ? 'selected' : ''}>${st}</option>`).join('')}
+                            </select>
+                            <span class="font-serif font-bold text-sm text-sage-dark">RM ${Number(o.bouquetTotal).toFixed(2)}</span>
+                        </div>
+                    </div>
+                    <div class="text-xs sm:text-sm text-charcoal/80 space-y-0.5">
+                        <p><strong>Pelanggan:</strong> ${o.buyerName} (${o.buyerPhone})</p>
+                        <p><strong>Bouquet:</strong> ${o.items.map(i => `${i.qty}x ${i.name}`).join(', ')}</p>
+                        <p><strong>Penghantaran:</strong> ${o.deliveryLabel} (${o.deliveryFeeText}) — ${o.deliveryDate} • ${o.deliverySlot}</p>
+                    </div>
+                    <div class="pt-2 border-t border-dashed border-borderSoft flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold">
+                        <span class="text-sage-dark">Komisen ${split.rate}%: RM ${split.comm.toFixed(2)}</span>
+                        <span class="text-borderSoft">|</span>
+                        <span class="text-rose-deep">Baki ${split.storeRate}%: RM ${split.store.toFixed(2)}</span>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function updateOrderStatus(orderId, newStatus) {
+            const ord = orders.find(o => o.id === orderId);
+            if (!ord) return;
+            ord.orderStatus = newStatus;
+            saveOrderToDatabase(ord);
+            renderAdminCommission();
+            showToast(`Status tempahan #${ord.refCode} ditukar kepada ${newStatus}.`);
+        }
+
+        // Tab 3: Database Pelanggan (CRM)
+        function getCRMRecords() {
+            const map = new Map();
+            orders.forEach(o => {
+                const key = (o.buyerPhone || o.buyerName).replace(/\s+/g, '');
+                const dateStr = (o.createdAt || '').split('T')[0] || '-';
+                if (!map.has(key)) {
+                    map.set(key, {
+                        name: o.buyerName,
+                        phone: o.buyerPhone,
+                        address: o.buyerAddress || '-',
+                        count: 1,
+                        total: Number(o.bouquetTotal || 0),
+                        lastDate: dateStr
+                    });
+                } else {
+                    const rec = map.get(key);
+                    rec.count += 1;
+                    rec.total += Number(o.bouquetTotal || 0);
+                    if (o.buyerAddress && o.buyerAddress !== '-') rec.address = o.buyerAddress;
+                    if (dateStr > rec.lastDate) rec.lastDate = dateStr;
+                }
+            });
+            return Array.from(map.values());
+        }
+
+        function renderAdminCRM() {
+            const q = (document.getElementById('crmSearchInput')?.value || '').toLowerCase().trim();
+            const records = getCRMRecords().filter(r => !q || r.name.toLowerCase().includes(q) || r.phone.toLowerCase().includes(q));
+            const tbody = document.getElementById('crmTableBody');
+            if (records.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-charcoal/60">Tiada rekod pelanggan lagi.</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = records.map(r => `
+                <tr class="hover:bg-cream/50">
+                    <td class="py-3 px-4 font-semibold text-charcoal">${r.name}</td>
+                    <td class="py-3 px-4 font-mono text-sage-dark">${r.phone}</td>
+                    <td class="py-3 px-4 text-charcoal/70 max-w-[200px] truncate">${r.address}</td>
+                    <td class="py-3 px-4 text-center font-bold">${r.count}</td>
+                    <td class="py-3 px-4 text-right font-bold text-sage-dark">RM ${r.total.toFixed(2)}</td>
+                    <td class="py-3 px-4 text-charcoal/70">${r.lastDate}</td>
+                </tr>
+            `).join('');
+        }
+
+        function exportCRMtoCSV() {
+            const records = getCRMRecords();
+            if (records.length === 0) {
+                showToast('Tiada data pelanggan untuk dieksport.', 'warning');
+                return;
+            }
+            let csv = 'Nama Pelanggan,No Telefon,Alamat,Jumlah Pesanan,Jumlah Belanja (RM),Tarikh Belian Terakhir\n';
+            records.forEach(r => {
+                csv += `"${r.name}","${r.phone}","${r.address}",${r.count},${r.total.toFixed(2)},"${r.lastDate}"\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'database-pelanggan-cinta-micasa.csv';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Fail CSV pelanggan berjaya dimuat turun!');
+        }
+
+        // Tab 4: Komisen (20%) Automatik
+        function isOrderPaidOrCompleted(o) {
+            const pay = String(o.paymentStatus || '').toLowerCase();
+            const st = String(o.orderStatus || '').toLowerCase();
+            return pay.includes('dibayar') || pay.includes('direkodkan') || st === 'selesai';
+        }
+
+        function renderAdminCommission() {
+            const rate = Number(settings.commissionRate ?? 20);
+            const storeRate = Number((100 - rate).toFixed(1));
+
+            const inputRate = document.getElementById('settingCommissionRate');
+            if (inputRate) inputRate.value = rate;
+
+            ['adminTabCommLabel', 'commCardRateLabel', 'commThRateLabel'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = `${rate}%`;
+            });
+            ['commCardStoreRateLabel', 'commThStoreRateLabel'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = `${storeRate}%`;
+            });
+
+            let totalGross = 0;
+            let totalComm = 0;
+            let totalStore = 0;
+
+            orders.forEach(o => {
+                if (isOrderPaidOrCompleted(o)) {
+                    const split = getCommissionSplit(o.bouquetTotal);
+                    totalGross += Number(o.bouquetTotal || 0);
+                    totalComm += split.comm;
+                    totalStore += split.store;
+                }
+            });
+
+            const grossEl = document.getElementById('commTotalGross');
+            const commEl = document.getElementById('commTotalYours');
+            const storeEl = document.getElementById('commTotalStore');
+            if (grossEl) grossEl.textContent = `RM ${totalGross.toFixed(2)}`;
+            if (commEl) commEl.textContent = `RM ${totalComm.toFixed(2)}`;
+            if (storeEl) storeEl.textContent = `RM ${totalStore.toFixed(2)}`;
+
+            const tbody = document.getElementById('commissionTableBody');
+            if (!tbody) return;
+
+            if (orders.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-charcoal/60">Belum ada rekod tempahan untuk kiraan komisen.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = orders.map(o => {
+                const split = getCommissionSplit(o.bouquetTotal);
+                const dateStr = (o.createdAt || '').split('T')[0] || '-';
+                const paid = isOrderPaidOrCompleted(o);
+                return `
+                    <tr class="hover:bg-cream/50">
+                        <td class="py-3 px-4 font-bold text-sage-dark">#${o.refCode}</td>
+                        <td class="py-3 px-4 text-charcoal/75">${dateStr}</td>
+                        <td class="py-3 px-4 font-semibold text-charcoal">${o.buyerName}</td>
+                        <td class="py-3 px-4 text-right font-semibold">RM ${Number(o.bouquetTotal || 0).toFixed(2)}</td>
+                        <td class="py-3 px-4 text-right font-bold text-sage-dark">RM ${split.comm.toFixed(2)}</td>
+                        <td class="py-3 px-4 text-right font-bold text-rose-deep">RM ${split.store.toFixed(2)}</td>
+                        <td class="py-3 px-4">
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${paid ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${o.orderStatus || o.paymentStatus}</span>
+                        </td>
+                    </tr>`;
+            }).join('');
+        }
+
+        function saveCommissionSettings(e) {
+            e.preventDefault();
+            const val = parseFloat(document.getElementById('settingCommissionRate').value);
+            settings.commissionRate = isNaN(val) ? 20 : Math.min(100, Math.max(0, val));
+            saveData();
+            renderAdminCommission();
+            renderAdminOrders();
+            showToast(`Peratus komisen dikemas kini kepada ${settings.commissionRate}%!`);
+        }
+
+        function exportCommissionCSV() {
+            if (orders.length === 0) {
+                showToast('Tiada rekod komisen untuk dieksport.', 'warning');
+                return;
+            }
+            const rate = Number(settings.commissionRate ?? 20);
+            const storeRate = Number((100 - rate).toFixed(1));
+            let csv = `No. Tempahan,Tarikh,Nama Pelanggan,Jumlah Bayaran (RM),Komisen ${rate}% (RM),Baki Kedai ${storeRate}% (RM),Status\n`;
+            orders.forEach(o => {
+                const split = getCommissionSplit(o.bouquetTotal);
+                const dateStr = (o.createdAt || '').split('T')[0] || '-';
+                csv += `"#${o.refCode}","${dateStr}","${o.buyerName}",${Number(o.bouquetTotal || 0).toFixed(2)},${split.comm.toFixed(2)},${split.store.toFixed(2)},"${o.orderStatus || o.paymentStatus}"\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `penyata-komisen-cinta-micasa-${rate}peratus.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Penyata komisen CSV berjaya dimuat turun!');
+        }
+
+        // Tab 5: Galeri Momen Pelanggan (UGC)
+        function renderAdminUgc() {
+            const list = document.getElementById('adminUgcList');
+            if (!list) return;
+            if (ugcItems.length === 0) {
+                list.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-6 text-center border border-borderSoft text-xs sm:text-sm text-charcoal/65">Belum ada gambar momen pelanggan.</div>`;
+                return;
+            }
+            list.innerHTML = ugcItems.map(item => `
+                <div class="bg-white rounded-2xl p-3 border border-borderSoft flex items-center gap-3">
+                    <img src="${item.image}" onerror="this.src='https://placehold.co/100x100/F5EFE6/2C4332?text=UGC'" class="w-16 h-16 rounded-xl object-cover shrink-0 border border-borderSoft">
+                    <div class="flex-1 min-w-0">
+                        <p class="text-xs font-semibold text-charcoal line-clamp-2">"${item.caption}"</p>
+                        <p class="text-[11px] font-bold text-rose-deep mt-0.5">${item.author || '#CintaMicasa'}</p>
+                    </div>
+                    <button type="button" onclick="deleteUgcItem('${item.id}')" class="px-3 py-1.5 rounded-full bg-rose-pastel text-rose-deep text-xs font-semibold hover:bg-rose-blush shrink-0">Padam</button>
+                </div>
+            `).join('');
+        }
+
+        function addUgcItem(e) {
+            e.preventDefault();
+            const image = document.getElementById('ugcImageInput').value.trim();
+            const caption = document.getElementById('ugcCaptionInput').value.trim();
+            const author = document.getElementById('ugcAuthorInput').value.trim() || '#CintaMicasa';
+            if (!image || !caption) return;
+
+            ugcItems.unshift({
+                id: 'u-' + Date.now(),
+                image,
+                caption,
+                author
+            });
+            saveData();
+            e.target.reset();
+            renderAdminUgc();
+            renderUgcGallery();
+            showToast('Gambar momen pelanggan ditambah!');
+        }
+
+        function deleteUgcItem(id) {
+            ugcItems = ugcItems.filter(x => x.id !== id);
+            saveData();
+            renderAdminUgc();
+            renderUgcGallery();
+            showToast('Gambar momen pelanggan telah dipadam.');
+        }
+
+        // Tab 6: Galeri IG
+        function populateIgSettingsForm() {
+            document.getElementById('settingIgHandle').value = settings.igHandle || '@cinta_micasa';
+            document.getElementById('settingIgFeedId').value = settings.igFeedId || DEFAULT_BEHOLD_FEED_ID;
+        }
+
+        function saveIgSettings(e) {
+            e.preventDefault();
+            const rawHandle = (document.getElementById('settingIgHandle').value || '').trim() || '@cinta_micasa';
+            settings.igHandle = rawHandle.startsWith('@') ? rawHandle : `@${rawHandle}`;
+            settings.igFeedId = (document.getElementById('settingIgFeedId').value || '').trim() || DEFAULT_BEHOLD_FEED_ID;
+            saveData();
+            renderHeroIgGallery();
+            showToast('Tetapan Galeri Instagram disimpan!');
+        }
+
+        function resetIgSettings() {
+            settings.igHandle = '@cinta_micasa';
+            settings.igFeedId = DEFAULT_BEHOLD_FEED_ID;
+            saveData();
+            populateIgSettingsForm();
+            renderHeroIgGallery();
+            showToast('Galeri dikembalikan kepada tetapan lalai.');
+        }
+
+        // Tab 7: Tetapan Pembayaran
+        function populatePaymentSettingsForm() {
+            document.getElementById('settingAdminWhatsapp').value = settings.adminWhatsapp || '601133161130';
+            document.getElementById('settingTpSandbox').checked = settings.tpSandbox !== false;
+            document.getElementById('settingTpSecretKey').value = settings.tpSecretKey || '';
+            document.getElementById('settingTpCategoryCode').value = settings.tpCategoryCode || '';
+        }
+
+        function savePaymentSettings(e) {
+            e.preventDefault();
+            settings.adminWhatsapp = document.getElementById('settingAdminWhatsapp').value.replace(/\D/g, '') || '601133161130';
+            settings.tpSandbox = document.getElementById('settingTpSandbox').checked;
+            settings.tpSecretKey = document.getElementById('settingTpSecretKey').value.trim();
+            settings.tpCategoryCode = document.getElementById('settingTpCategoryCode').value.trim();
+            saveData();
+            renderDrawer();
+            renderUgcGallery();
+            showToast('Tetapan pembayaran berjaya disimpan!');
+        }
+
+        // Tab 8: Tetapan Penghantaran
+        function populateShippingSettingsForm() {
+            document.getElementById('settingPickupFee').value = Number(settings.pickupFee || 0).toFixed(2);
+            document.getElementById('settingLalamoveFee').value = Number(settings.lalamoveFee || 0).toFixed(2);
+            document.getElementById('settingStoreFee').value = Number(settings.storeDeliveryFee || 15).toFixed(2);
+            document.getElementById('settingPickupLocation').value = settings.pickupLocation || DEFAULT_SETTINGS.pickupLocation;
+            document.getElementById('settingLalamoveNote').value = settings.lalamoveNote || DEFAULT_SETTINGS.lalamoveNote;
+        }
+
+        function saveShippingSettings(e) {
+            e.preventDefault();
+            settings.pickupFee = parseFloat(document.getElementById('settingPickupFee').value) || 0;
+            settings.lalamoveFee = parseFloat(document.getElementById('settingLalamoveFee').value) || 0;
+            settings.storeDeliveryFee = parseFloat(document.getElementById('settingStoreFee').value) || 0;
+            settings.pickupLocation = document.getElementById('settingPickupLocation').value.trim();
+            settings.lalamoveNote = document.getElementById('settingLalamoveNote').value.trim();
+            saveData();
+            renderDrawer();
+            showToast('Tetapan penghantaran berjaya disimpan!');
+        }
+
+        // ---- NOTIFIKASI TOAST ----
+        function showToast(msg, type = 'success') {
+            const c = document.getElementById('toastContainer');
+            const el = document.createElement('div');
+            el.className = `${type === 'warning' ? 'bg-rose-deep text-white' : 'bg-sage-dark text-white'} px-4 py-2.5 rounded-2xl shadow-lg text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all duration-300`;
+            el.innerHTML = `<i data-lucide="${type === 'warning' ? 'alert-circle' : 'check-circle'}" class="w-4 h-4 shrink-0"></i><span>${msg}</span>`;
+            c.appendChild(el);
+            lucide.createIcons();
+            setTimeout(() => {
+                el.style.opacity = '0';
+                setTimeout(() => el.remove(), 300);
+            }, 2800);
+        }
+
+        // ---- MULA APLIKASI ----
+        document.addEventListener('DOMContentLoaded', () => {
+            loadData();
+            initFirebase();
+            setMinDate();
+            renderHeroIgGallery();
+            renderCategoryFilters();
+            renderCatalog();
+            renderUgcGallery();
+            renderDrawer();
+            updateAdminBadge();
+            checkToyyibPayReturn();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
