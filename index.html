@@ -1237,7 +1237,7 @@
             // Paparkan fallback demo dahulu supaya tiada ruang kosong
             renderIgCarouselSlides(DEMO_IG_POSTS, igUrl);
 
-            const feedId = DEFAULT_BEHOLD_FEED_ID.trim();
+            const feedId = (settings.igFeedId || DEFAULT_BEHOLD_FEED_ID).trim();
             if (!feedId) return;
 
             try {
