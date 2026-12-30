@@ -1242,7 +1242,7 @@
 
             try {
                 const res = await fetch('https://feeds.behold.so/' + encodeURIComponent(feedId), { cache: 'no-store' });
-                if (!res.ok) throw new Error('Feed tidak dapat dicapai');
+                if (!res.ok) throw new Error('Feed tidak dapat dicapai (' + res.status + ')');
                 const data = await res.json();
                 const rawPosts = Array.isArray(data) ? data : (Array.isArray(data.posts) ? data.posts : []);
                 if (!rawPosts.length) return;
@@ -1257,7 +1257,7 @@
                 if (mappedPosts.length > 0) {
                     renderIgCarouselSlides(mappedPosts, igUrl);
                 }
-           } catch (err) {
+            } catch (err) {
                 console.warn('Gagal tarik Behold JSON Feed:', err);
                 showToast('Galeri IG guna gambar demo buat sementara. Semak Console untuk butiran.', 'warning');
             }
